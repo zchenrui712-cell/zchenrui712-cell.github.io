@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A team concept and web prototype for starting an aircraft search with a camera or photo.">
-  <title>SkyTrace Live | Zach Zhang</title>
+  <meta name="description" content="How Zach Zhang built on SkyTrace Live to model aircraft framing, motion blur and diffraction for long-range photography.">
+  <title>SkyTrace Optics | Zach Zhang</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -17,16 +17,49 @@
 
       <main id="main" class="wrap detail skytrace">
         <a class="back" href="index.html#work"><span aria-hidden="true">←</span> Selected projects</a>
-        <section class="detail-hero"><div><p class="eyebrow">03 / Hackathon</p><h1>SkyTrace Live</h1><p class="lead">A team concept and web prototype for starting an aircraft search with a camera or photo.</p>
-          <div class="meta"><span>2026 Australia Hackathon</span><span>Photo fingerprints · ADS-B</span></div><div class="intro-links">
-          <a class="button primary" href="skytrace-live/" target="_blank" rel="noopener noreferrer">Open SkyTrace Live <span aria-hidden="true">↗</span></a>
-        </div></div>
-          <figure><img src="assets/skytrace.svg" width="640" height="360" alt="Illustration of an aircraft in a camera frame"><figcaption>Concept illustration</figcaption></figure>
+        <section class="detail-hero">
+          <div>
+            <p class="eyebrow">03 / Computational photography</p>
+            <h1>SkyTrace Optics</h1>
+            <p class="lead">Will the whole aircraft fit at 400 mm? Can I freeze its motion at 1/2000 s? I built Optics to explore those questions before a plane comes into view.</p>
+            <div class="meta"><span>Independent prototype</span><span>Successor to SkyTrace Live</span></div>
+            <div class="intro-links">
+              <a class="button primary" href="skytrace-optics/">Try Optics ↗</a>
+              <a class="button secondary" href="#live">Original SkyTrace Live ↓</a>
+            </div>
+          </div>
+          <figure>
+            <img src="assets/skytrace-optics.svg" width="640" height="360" alt="At 400 mm the aircraft spans 49.6% of the image width.">
+            <figcaption>Model example · Sony α1 II · A350-900 in side view</figcaption>
+          </figure>
         </section>
-        <section class="detail-section"><p class="eyebrow">01 / Question</p><div><h2>What the project asks</h2><p>Someone looking up at a passing aircraft may know where they are pointing but have no flight number to search. The project explores how an aircraft search can start from that observation.</p></div></section>
-        <section class="detail-section"><p class="eyebrow">02 / Approach</p><div><h2>How it works</h2><p>Live mode ranks nearby ADS-B flight candidates using the device’s position and orientation. Photo mode compares exact and perceptual image fingerprints against a reference catalogue. The prepared source package includes one attributed Airbus reference photo.</p></div></section>
-        <section class="detail-section"><p class="eyebrow">03 / Contribution</p><div><h2>My contribution</h2><p>I helped shape the concept, contributed code, and debugged the prototype with my teammates.</p></div></section>
-        <section class="detail-section"><p class="eyebrow">04 / Interpretation</p><div><h2>What the project shows</h2><p>The live workflow depends on sensor quality and flight-data coverage. Photo mode can leave unfamiliar images unidentified. The included tests cover matching the known sample and rejecting an unrelated fingerprint.</p><h3 class="research-code-heading" id="demo">Try the demo</h3>
+        <section class="detail-section">
+          <p class="eyebrow">01 / Origins</p>
+          <div><h2>From identifying aircraft to planning a shot</h2>
+            <p>At SYNCS HACK 2026, my teammates and I built <a href="#live">SkyTrace Live</a> in 24 hours and reached the Final Four. I helped design, code and debug the prototype. Our starting question was simple. Which aircraft am I looking at?</p>
+            <p style="margin-top:1em">As a photographer, I wanted to use the answer before taking a picture. Knowing the aircraft type gives me a length to work with. With an estimate of distance and viewing angle, I can work out how much of the sensor the fuselage will cover. That became the starting point for SkyTrace Optics, my independent extension of the team project.</p>
+          </div>
+        </section>
+        <section class="detail-section">
+          <p class="eyebrow">02 / Optical model</p>
+          <div><h2>How much detail fits in the frame?</h2>
+            <p>A 66.8 m Airbus A350-900 passing broadside at 1,500 m spans about <strong>4,287 pixels</strong> on a Sony α1 II with a 400 mm lens. That is just under half the frame width. Filling 80% would take about 645 mm from the same position.</p>
+            <p style="margin-top:1em">At a transverse speed of 250 km/h and 1/2000 s, the model predicts 2.23 pixels of motion blur with a stationary camera. Try tracking the plane to see how the estimate changes. The engine also checks lens range and estimates diffraction separately. Pixel coverage alone cannot tell us how sharp the image will be.</p>
+            <div class="intro-links"><a class="button secondary" href="skytrace-optics/#engine">Run this example ↗</a><a class="button secondary" href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics">Optics source ↗</a></div>
+          </div>
+        </section>
+        <section class="detail-section">
+          <p class="eyebrow">03 / Field work</p>
+          <div><h2>What happens over a hot runway?</h2>
+            <p>Even with identical framing and shutter speed, two shots can look very different. I built <a href="skytrace-optics/#field">Field Lab</a> to save model inputs alongside temperature, wind, surface type and observations of haze and sharpness. Records stay in the browser and can be exported as CSV.</p>
+            <p style="margin-top:1em">My next experiment is to compare matched photo sequences over different surfaces and at different times of day. I want to test whether surface heating and the length of the light path near the ground can help predict heat haze. This is an open research question. Optics does not yet forecast atmospheric conditions or final image quality.</p>
+          </div>
+        </section>
+        <section class="detail-section" id="live">
+          <p class="eyebrow">04 / Team prototype</p>
+          <div><h2>SkyTrace Live</h2>
+            <p>The original server app uses device position and camera direction to rank nearby flights from ADS-B data. Its photo mode compares image fingerprints with a reference catalogue. The demo below uses one Airbus reference and can leave unfamiliar photos unidentified.</p>
+            <h3 class="research-code-heading" id="demo">Try the original demo</h3>
         <p>Inspect a Boeing 787-9 sample flight or try matching an aircraft photo against the reference catalogue. The hosted demo uses sample flight data. Photo comparison runs in your browser.</p>
         <figure class="research-figure">
           <img src="assets/airbus-a320-sharklets.jpg" width="1200" height="800" loading="lazy" alt="Airbus A320-214 aircraft used as the demo reference photograph">
@@ -40,9 +73,9 @@
         <input type="file" id="aircraft-photo" accept="image/*"></p>
         <p class="demo-status" id="demo-result" role="status">Choose a demo to see the result.</p>
         <script type="module" src="assets/skytrace-demo.js"></script></div></section>
-        <section class="detail-section"><p class="eyebrow">05 / Materials</p><div><h2>Project materials</h2><p>The GitHub repository contains the team prototype and third-party asset notices.</p><div class="intro-links"><a class="button primary" href="skytrace-live/">Open SkyTrace Live <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/zchenrui712-cell/skytrace-live" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a></div></div></section>
+        <section class="detail-section"><p class="eyebrow">05 / Live archive</p><div><h2>Original demo and source</h2><p>The GitHub repository contains the team prototype and third-party asset notices.</p><div class="intro-links"><a class="button primary" href="skytrace-live/">Open SkyTrace Live <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/zchenrui712-cell/skytrace-live" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a></div></div></section>
         <a class="next" href="nwn.html"><div><span class="eyebrow">Next project</span><strong>Neuromorphic Nanowire Networks</strong></div><span class="arrow" aria-hidden="true">↗</span></a>
       </main>
-  <footer class="foot"><div class="wrap bar"><span>Zach Zhang <span class="quiet">/</span> Engineering portfolio</span><span class="foot-status">November 2026</span></div></footer>
+  <footer class="foot"><div class="wrap bar"><span>Zach Zhang <span class="quiet">/</span> Engineering portfolio</span><span class="foot-status">December 2026</span></div></footer>
 </body>
 </html>

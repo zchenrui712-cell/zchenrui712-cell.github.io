@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SkyTrace Optics — physics-based planning for long-range photography.">
+<title>SkyTrace Optics</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--panel:#121c29;--line:#25384b;--text:#eaf1f7;--muted:#a4b5c5;--accent:#7bdde0}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1018f5;z-index:3}nav{max-width:1200px;margin:auto;display:flex;gap:24px;align-items:center;padding:15px 24px;flex-wrap:wrap}nav a{font-size:13px;color:var(--muted)}.brand{font-weight:800;letter-spacing:.12em;color:var(--text);margin-right:auto}.brand b{color:var(--accent)}main{max-width:1200px;margin:auto;padding:38px 24px 60px}section{scroll-margin-top:105px;margin-bottom:38px}.hero{padding:28px 0 22px;max-width:850px}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}h1{font-size:clamp(42px,6vw,78px);line-height:1.02;letter-spacing:-.055em;margin:15px 0 20px}h2{font-size:27px;letter-spacing:-.025em;margin:0 0 14px}h3{font-size:17px;margin:0 0 8px}p{color:var(--muted);margin:8px 0 14px}.btn{display:inline-block;padding:10px 17px;background:var(--accent);color:#08171a;border-radius:7px;font-weight:700}.grid{display:grid;grid-template-columns:minmax(240px, .85fr) minmax(0,1.3fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;color:var(--muted);font-size:12px;font-weight:600}input,select{display:block;width:100%;background:#0c1420;border:1px solid #385069;border-radius:6px;color:var(--text);padding:10px;margin-top:4px;font:inherit;min-width:0}input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}.full{grid-column:1/-1}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.metric{padding:13px;background:#0c1420;border:1px solid var(--line);border-radius:8px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:clamp(20px,3vw,30px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}.note{font-size:12px;color:var(--muted)}.status{color:var(--accent);font-size:13px}.status.warn{color:#ffc17a}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tag{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.formula{font-family:ui-monospace,monospace;overflow-wrap:anywhere;font-size:13px;color:var(--accent)}svg{width:100%;display:block;border:1px solid #385069;border-radius:8px}footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}@media(max-width:760px){nav{gap:12px;padding:12px 16px}.brand{width:100%}main{padding:22px 16px}.grid,.cards{grid-template-columns:1fr}.panel{padding:15px}section{scroll-margin-top:140px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button{border:1px solid var(--line);border-radius:7px;background:#203447;color:var(--text);padding:10px 14px;font:inherit;cursor:pointer}button.primary{background:var(--accent);color:#08171a;font-weight:700}button:focus-visible{outline:2px solid var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}textarea{width:100%;background:#0c1420;border:1px solid #385069;border-radius:6px;color:var(--text);padding:10px;font:inherit;margin-top:4px;resize:vertical}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th,td{padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted)}td.notes{white-space:normal;min-width:120px;overflow-wrap:anywhere}.metric strong{overflow-wrap:anywhere}.hero p{max-width:690px}.section-intro{max-width:780px}.small-link{font-size:12px}.metric .sub{font-size:11px;color:var(--muted)}@media(max-width:400px){.fields,.metrics{grid-template-columns:1fr 1fr}.metric{padding:9px}.metric strong{font-size:19px}} 
+.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:32px;max-width:none}
+.hero h1{font-size:clamp(42px,5.25vw,66px)}
+.hero figure{margin:0}.hero img{width:100%;display:block;border-radius:12px}
+.hero figcaption{margin-top:9px;color:var(--muted);font-size:13px}
+.hero .actions{align-items:center;gap:18px}
+.fields,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+select{max-width:100%}label{min-width:0}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:22px}.hero figure{max-width:525px}header{position:static}section{scroll-margin-top:14px}}
+@media(max-width:460px){.fields .full{grid-column:1/-1}.panel{padding:12px}.fields{gap:9px}.hero{padding-top:8px;margin-bottom:16px}nav{column-gap:15px;row-gap:7px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main navigation"><a class="brand" href="#overview">SKYTRACE <b>OPTICS</b></a><a href="#engine">Optical engine</a><a href="#atmosphere">Atmosphere</a><a href="#equipment">Equipment</a><a href="#field">Field lab</a><a href="#research">Research</a><a href="../">Portfolio ↗</a></nav>
+</header>
+<main>
+<section class="hero" id="overview">
+<div>
+<div class="eyebrow">Engineering prototype / <span id="release">v0.2</span>
+</div>
+<h1>Predict the shot.<br>Before you take it.</h1>
+<p id="profile-summary">Estimate how much of the frame an aircraft will fill, compare shutter speeds and log field observations for CSV export.</p>
+<p>SkyTrace Optics is my independent follow-up to <a href="../skytrace-live/">SkyTrace Live</a>, our team’s aircraft identification project at SYNCS HACK 2026.</p>
+<div class="actions"><a class="btn" href="#engine">Open optical engine</a><a href="../skytrace.html">Project story ↗</a>
+</div>
+</div>
+<figure>
+    <img src="../assets/skytrace-optics.svg" alt="A side-on aircraft fills about half of the frame width.">
+    <figcaption>Example · A350-900 broadside on a Sony α1 II. The span shows projected pixels across the fuselage.</figcaption>
+</figure>
+</section>
+<section id="engine">
+<div class="eyebrow">01 / Working module
+</div>
+<h2>Optical engine</h2>
+<div class="grid">
+<div class="panel">
+<h3>Scene & equipment</h3>
+<div class="fields">
+<label class="full">Camera<select id="camera">
+<option value="sony">Sony α1 II · full frame</option>
+<option value="hassy">Hasselblad X2D 100C</option>
+<option value="apsc">Generic APS-C · 6000 px</option></select></label>
+<label class="full">Lens<select id="lens"></select></label>
+<label class="full">Aircraft<select id="aircraft">
+<option value="66.8">Airbus A350-900 · 66.8 m</option>
+<option value="72.7">Airbus A380-800 · 72.7 m</option>
+<option value="76.3">Boeing 747-8 · 76.3 m</option>
+<option value="39.5">Boeing 737-800 · 39.5 m</option>
+<option value="custom">Custom subject</option></select></label>
+<label>Subject length (m)<input id="length" type="number" min="0.1" max="1000" step="0.1" value="66.8"></label>
+<label>Slant distance (m)<input id="distance" type="number" min="1" max="1000000" step="1" value="1500"></label>
+<label>Focal length (mm)<input id="focal" type="number" min="1" max="3000" step="1" value="400"></label>
+<label>Side-view angle (°)<input id="angle" type="number" min="0" max="90" step="1" value="90"></label>
+<label>Transverse speed (km/h)<input id="speed" type="number" min="0" max="5000" step="1" value="250"></label>
+<label>Shutter (1/N s)<input id="shutter" type="number" min="1" max="100000" step="1" value="2000"></label>
+<label>Target frame fill (%)<input id="fill" type="number" min="1" max="100" step="1" value="80"></label>
+<label>Tracking compensation (%)<input id="tracking" type="number" min="0" max="100" step="1" value="0"></label>
+<label>Aperture (f-number)<input id="aperture" type="number" min="0.7" max="64" step="0.1" value="5.6"></label>
+<label>Blur tolerance (px)<input id="tolerance" type="number" min="0.1" max="100" step="0.1" value="2"></label>
+</div>
+<p class="note">Angle: 90° = broadside, 0° = end-on. Speed means the component across the line of sight, not total airspeed. Tracking compensation is an assumed fraction of transverse motion removed by panning, not a measured autofocus or stabilisation rating.</p>
+</div>
+<div class="panel">
+<h3>Composition preview</h3><svg id="preview" viewBox="0 0 600 400" role="img" aria-label="Simplified aircraft side silhouette in camera frame"><defs><clipPath id="clip"><rect width="600" height="400"/></clipPath><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#344f69"/><stop offset="1" stop-color="#99b7c8"/></linearGradient></defs><rect width="600" height="400" fill="url(#sky)"/><g stroke="#fff" opacity=".3" stroke-dasharray="4 6"><path id="thirds" d="M200 0V400M400 0V400M0 133.33H600M0 266.67H600"/></g><g clip-path="url(#clip)"><g id="plane" transform="translate(300 200)"><path d="M-100 0 L-91 -5 L-81 -27 L-72 -27 L-67 -7 L66 -7 Q89 -7 100 0 Q97 7 72 8 L-88 8Z" fill="#eef3f4" stroke="#8192a1" stroke-width=".6"/><path d="M15 2 L-23 26 L-44 26 L-11 2Z" fill="#dce5e8"/><ellipse cx="-6" cy="13" rx="13" ry="6" fill="#f2f4f7"/><path d="M83 -5 L93 -2 L81 -2Z" fill="#354f65"/></g></g><path d="M18 40V18H40M560 18H582V40M18 360V382H40M560 382H582V360" stroke="#fff" stroke-width="2" fill="none"/><text id="overlay" x="18" y="365" fill="#fff" font-size="14">400 mm</text></svg>
+<div class="metrics" aria-live="polite">
+<div class="metric"><span>Frame width occupied</span><strong id="occupancy">—</strong>
+</div>
+<div class="metric"><span>Projected subject span</span><strong id="pixels">—</strong>
+</div>
+<div class="metric"><span>Suggested focal length</span><strong id="recommend">—</strong>
+</div>
+<div class="metric"><span>Residual motion blur</span><strong id="blur">—</strong>
+</div>
+<div class="metric"><span>Minimum shutter denominator</span><strong id="minshutter">—</strong>
+</div>
+<div class="metric"><span>Horizontal field of view</span><strong id="fov">—</strong>
+</div>
+<div class="metric"><span>Diffraction Airy diameter (550 nm)</span><strong id="diffraction">—</strong><span class="sub" id="airyUm"></span>
+</div>
+<div class="metric"><span>Lens range fit</span><strong id="lensfit">—</strong><span class="sub" id="lensnote"></span>
+</div>
+</div>
+<p id="status" class="status" role="status"></p>
+<p class="note">Illustration is a generic aircraft silhouette, not a scale-accurate 3D model. Projected pixel span does not measure optical resolution or actual sharpness. End-on width is not modeled. Diffraction is a separate ideal optical estimate, not a combined sharpness score.</p>
+</div>
+</div>
+</section>
+<section id="atmosphere">
+<div class="eyebrow">02 / Research roadmap
+</div>
+<h2>Atmospheric intelligence</h2>
+<div class="cards">
+<div class="panel">
+<div class="tag">Planned
+</div>
+<h3>Heat haze risk</h3>
+<p>Explore surface heating, wind and near-ground optical path length as predictors of turbulence risk.</p>
+</div>
+<div class="panel">
+<div class="tag">Planned
+</div>
+<h3>Environmental inputs</h3>
+<p>Weather observations, terrain and surface type. Live data is planned. Use the Field Lab to record observations for future calibration.</p>
+</div>
+<div class="panel">
+<div class="tag">Validation required
+</div>
+<h3>Field calibration</h3>
+<p>Compare predictions with controlled photo sequences. No sharpness forecast until a model is validated.</p>
+</div>
+</div>
+</section>
+<section id="equipment">
+<div class="eyebrow">03 / Prototype dataset
+</div>
+<h2>Equipment</h2>
+<div class="cards">
+<div class="panel">
+<h3>Sony α1 II</h3>
+<p>35.9 × 24.0 mm · 8640 × 5760 px<br>Lens presets: 100–400, 200–600, 70–200 mm</p>
+</div>
+<div class="panel">
+<h3>Hasselblad X2D 100C</h3>
+<p>43.8 × 32.9 mm · 11656 × 8742 px<br>Lens presets: 45, 20–35, 35–100, 75 mm</p>
+</div>
+<div class="panel">
+<h3>Generic APS-C</h3>
+<p>23.5 × 15.6 mm · 6000 × 4000 px<br>Illustrative profile</p>
+</div>
+</div>
+<p class="note">Sony α1 II sensor and image dimensions checked against <a href="https://www.sony.com.au/electronics/support/e-mount-body-ilce-1-series/ilce-1m2/specifications">Sony specifications</a>. Lens ranges and other profiles are nominal; the lens selection does not validate aperture compatibility, teleconverters or optical MTF.</p>
+</section>
+<section id="field">
+<div class="eyebrow">04 / Working module
+</div>
+<h2>Field lab</h2>
+<p class="section-intro">Capture a snapshot of the optical model and record your observed conditions. Build a repeatable dataset before attempting a heat-haze or sharpness prediction. Records stay in this browser until exported.</p>
+<div class="panel">
+<div class="fields">
+<label>Observation date<input id="obsdate" type="date"></label>
+<label>Air temperature (°C, optional)<input id="temp" type="number" min="-80" max="65" step="0.1" placeholder="e.g. 24"></label>
+<label>Wind (km/h, optional)<input id="wind" type="number" min="0" max="300" step="0.1" placeholder="e.g. 12"></label>
+<label>Surface<select id="surface">
+<option>Unknown</option>
+<option>Asphalt / concrete</option>
+<option>Grass</option>
+<option>Water</option>
+<option>Mixed / other</option></select></label>
+<label>Observed heat haze<select id="haze">
+<option>Not assessed</option>
+<option>None visible</option>
+<option>Mild</option>
+<option>Moderate</option>
+<option>Severe</option></select></label>
+<label>Observed sharpness<select id="sharp">
+<option>Not assessed</option>
+<option>1 — Poor</option>
+<option>2 — Low</option>
+<option>3 — Fair</option>
+<option>4 — Good</option>
+<option>5 — Excellent</option></select></label>
+<label class="full">Image filename / notes (optional)<textarea id="obsnotes" rows="2" maxlength="500" placeholder="e.g. DSC01234.ARW; side-on; asphalt foreground"></textarea></label>
+</div>
+<div class="actions"><button class="primary" id="saveobs">Save observation</button><button id="exportobs">Export CSV</button><button id="clearobs">Clear records</button>
+</div>
+<p class="note" id="obsstatus" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th>Date</th><th>Camera</th><th>Focal</th><th>Distance</th><th>Haze</th><th>Sharpness</th><th>Notes</th></tr></thead><tbody id="obsrows"></tbody></table>
+</div>
+</div>
+<p class="note">No image files are uploaded. Subjective sharpness and haze ratings are observations, not calibrated optical measurements. Export CSV for backup; browser storage can be cleared by the device.</p>
+</section>
+<section id="research">
+<div class="eyebrow">05 / Transparent methodology
+</div>
+<h2>Research & limitations</h2>
+<div class="panel">
+<h3>Far-field pinhole approximation</h3>
+<p class="formula">Lprojected = L × sin(θ)<br>fill = f × Lprojected / (d × sensor width)<br>pixel span = fill × horizontal pixels<br>blur = (f / sensor width) × (v⊥ / d) × t × horizontal pixels × (1 − tracking fraction)<br>Airy diameter = 2.44 × wavelength × f-number</p>
+<p>All focal and sensor dimensions use millimetres; subject distance and length use metres. Transverse velocity is converted from km/h to m/s. Angular field of view uses 2 × atan(sensor width / (2f)). Airy diameter uses an ideal circular aperture at 550 nm, reported in micrometres and horizontal pixel pitches. Tracking compensation is a user-supplied approximation and does not account for aircraft rotation or camera shake. The end-on geometry is intentionally excluded; the model does not estimate lens MTF, atmospheric turbulence, autofocus accuracy, rolling shutter or sensor noise.</p>
+<h3>Next experimental milestone</h3>
+<p>Collect matched image sequences with known focal length, shutter speed, target distance and environmental conditions; assess residual errors before integrating any predictive model.</p>
+</div>
+</section>
+<footer>SkyTrace Optics · Independent prototype by Chenrui Zhang · <a href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics">Source on GitHub</a><br>Not a flight navigation or aviation safety tool. No live aircraft data, weather data, or photo uploads. Field records are stored locally when browser storage is available.
+</footer>
+</main>
+<script>'use strict';
+const cameras={sony:{w:35.9,h:24,p:8640,ph:5760},hassy:{w:43.8,h:32.9,p:11656,ph:8742},apsc:{w:23.5,h:15.6,p:6000,ph:4000}};
+const lenses={sony:[['FE 100–400 mm GM',100,400],['FE 200–600 mm G',200,600],['FE 70–200 mm GM II',70,200]],hassy:[['XCD 45P',45,45],['XCD 20–35E',20,35],['XCD 35–100E',35,100],['XCD 75P',75,75]],apsc:[]};
+function calculate({w,p,L,d,f,angle,v,N,r,tol,tracking,aperture}){
+  const proj=L*Math.sin(angle*Math.PI/180),fill=f*proj/(d*w),rate=f*(v/3.6)*p/(d*w)*(1-tracking/100),airyUm=2.44*.55*aperture;
+  return {fill,px:fill*p,recommend:proj>1e-8?r*w*d/proj:null,blur:rate/N,min:Math.ceil(rate/tol),fov:2*Math.atan(w/(2*f))*180/Math.PI,airyUm,airyPx:airyUm/(w*1000/p)};
+}
+if(typeof module!=='undefined')module.exports={calculate,cameras};
+if(typeof document!=='undefined'){
+const $=id=>document.getElementById(id),num=id=>Number($(id).value),fmt=n=>Math.round(n).toLocaleString('en-US'),label=id=>$(id).selectedOptions[0].textContent;
+const inputs=['length','distance','focal','angle','speed','shutter','fill','tolerance','tracking','aperture'];
+const outputs=['occupancy','pixels','recommend','blur','minshutter','fov','diffraction','airyUm','lensfit','lensnote'];let snapshot=null;
+function lensOptions(reset=false){const ls=$('lens');ls.replaceChildren();lenses[$('camera').value].forEach((l,i)=>ls.add(new Option(l[0],String(i))));ls.add(new Option('Custom / no range check','custom'));if(reset && ls.value!=='custom')$('focal').value=lenses[$('camera').value][0][2];}
+function update(){const c=cameras[$('camera').value],valid=inputs.every(id=>$(id).value!==''&&$(id).validity.valid);snapshot=null;if(!valid){outputs.forEach(id=>$(id).textContent='—');$('plane').setAttribute('visibility','hidden');$('status').className='status warn';$('status').textContent='Enter valid values in all fields.';$('saveobs').disabled=true;return;}
+const a={...c,L:num('length'),d:num('distance'),f:num('focal'),angle:num('angle'),v:num('speed'),N:num('shutter'),r:num('fill')/100,tol:num('tolerance'),tracking:num('tracking'),aperture:num('aperture')},s=calculate(a),l=lenses[$('camera').value][Number($('lens').value)];
+$('occupancy').textContent=(s.fill*100).toFixed(1)+'%';$('pixels').textContent=fmt(s.px)+' px';$('recommend').textContent=s.recommend===null?'—':fmt(s.recommend)+' mm';$('blur').textContent=s.blur.toFixed(2)+' px';$('minshutter').textContent=s.min===0?'No limit':'1/'+fmt(Math.max(1,s.min))+' s';$('fov').textContent=s.fov.toFixed(2)+'°';$('diffraction').textContent=s.airyPx.toFixed(2)+' px';$('airyUm').textContent=s.airyUm.toFixed(2)+' µm';
+const out=l&&(a.f<l[1]||a.f>l[2]);$('lensfit').textContent=l?(out?'Out of range':'In range'):'Custom';$('lensnote').textContent=l?(l[1]===l[2]?l[1]+' mm':l[1]+'–'+l[2]+' mm')+(s.recommend!==null&&(s.recommend<l[1]||s.recommend>l[2])?' · target focal outside range':''):'';
+$('overlay').textContent=a.f+' mm · '+a.d+' m';const frameH=600*c.ph/c.p;for(const rect of $('preview').querySelectorAll('rect')){rect.setAttribute('y',(400-frameH)/2);rect.setAttribute('height',frameH);}$('thirds').setAttribute('d',`M200 -25V425M400 -25V425M0 ${200-frameH/6}H600M0 ${200+frameH/6}H600`);$('preview').setAttribute('viewBox',`0 ${(400-frameH)/2} 600 ${frameH}`);$('plane').setAttribute('visibility',a.angle===0?'hidden':'visible');$('plane').setAttribute('transform',`translate(300 200) scale(${s.fill*3} ${Math.min(8,a.f*a.L/(a.d*c.w)*3)})`);
+const warnings=[];if(a.angle===0)warnings.push('End-on subject dimensions are not modeled.');if(s.fill>1)warnings.push('Subject exceeds frame width.');if(s.blur>a.tol)warnings.push('Residual motion blur exceeds tolerance.');if(out)warnings.push('Focal length is outside selected lens range.');if(a.d<10*a.L)warnings.push('Near-field geometry may be inaccurate.');if(a.tracking===100&&a.v>0)warnings.push('Perfect tracking is an idealisation.');$('status').className='status'+(warnings.length?' warn':'');$('status').textContent=warnings.join(' ')||'Geometry and modeled motion are within selected limits.';
+snapshot={camera:label('camera'),lens:label('lens'),subject:label('aircraft'),length_m:a.L,distance_m:a.d,focal_mm:a.f,angle_deg:a.angle,speed_kmh:a.v,shutter_denominator:a.N,tracking_pct:a.tracking,aperture:a.aperture,sensor_width_mm:a.w,horizontal_pixels:a.p,target_fill_pct:a.r*100,blur_tolerance_px:a.tol,predicted_fill_pct:+(s.fill*100).toFixed(3),predicted_span_px:+s.px.toFixed(3),predicted_blur_px:+s.blur.toFixed(3),airy_diameter_px:+s.airyPx.toFixed(3)};$('saveobs').disabled=false;
+}
+$('aircraft').addEventListener('change',()=>{if($('aircraft').value!=='custom')$('length').value=$('aircraft').value;update();});$('length').addEventListener('input',()=>{$('aircraft').value='custom';});$('camera').addEventListener('change',()=>{lensOptions(true);update();});$('lens').addEventListener('change',()=>{const l=lenses[$('camera').value][Number($('lens').value)];if(l)$('focal').value=l[2];update();});for(const id of inputs)$(id).addEventListener('input',update);
+const storageKey='skytrace.optics.field.v02';let records=[],storageOK=true;try{const old=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(old))records=old;}catch(e){storageOK=false;}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(records));storageOK=true;}catch(e){storageOK=false;}}
+function render(){const body=$('obsrows');body.replaceChildren();for(const r of records){const tr=body.insertRow();[r.date,r.camera,r.focal_mm+' mm',r.distance_m+' m',r.haze,r.sharpness,r.notes].forEach((x,i)=>{const cell=tr.insertCell();cell.textContent=x??'';if(i===6)cell.className='notes';});}if(!records.length){const cell=body.insertRow().insertCell();cell.colSpan=7;cell.textContent='No observations yet.';}$('exportobs').disabled=$('clearobs').disabled=!records.length;}
+const now=new Date();$('obsdate').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+$('saveobs').addEventListener('click',()=>{if(!snapshot)return;if(!$('obsdate').value||!['obsdate','temp','wind'].every(id=>$(id).validity.valid)){$('obsstatus').textContent='Check the date and environmental inputs.';return;}const r={date:$('obsdate').value,...snapshot,temp_c:$('temp').value===''?'':num('temp'),wind_kmh:$('wind').value===''?'':num('wind'),surface:$('surface').value,haze:$('haze').value,sharpness:$('sharp').value,notes:$('obsnotes').value};records.push(r);persist();render();$('obsstatus').textContent=storageOK?'Observation saved on this device.':'Observation held in memory only. Export CSV before leaving.';});
+function csvCell(v){let s=String(v??'');if(typeof v==='string'&&/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+$('exportobs').addEventListener('click',()=>{if(!records.length)return;const keys=Object.keys(records[0]);const csv=[keys.map(csvCell).join(','),...records.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='skytrace-field-observations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('clearobs').addEventListener('click',()=>{if(!confirm('Delete all local observations? Export a backup first.'))return;records=[];persist();render();$('obsstatus').textContent='Records cleared from this session.';});
+lensOptions();update();render();if(!storageOK)$('obsstatus').textContent='Local storage unavailable. Export observations before leaving.';
+}
+</script>
+</body>
+</html>
