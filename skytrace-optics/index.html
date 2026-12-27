@@ -18,19 +18,20 @@ select{max-width:100%}label{min-width:0}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:22px}.hero figure{max-width:525px}header{position:static}section{scroll-margin-top:14px}}
 @media(max-width:460px){.fields .full{grid-column:1/-1}.panel{padding:12px}.fields{gap:9px}.hero{padding-top:8px;margin-bottom:16px}nav{column-gap:15px;row-gap:7px}}
 </style>
+<link rel="stylesheet" href="atmosphere.css?v=0.3">
 </head>
 <body>
-<header><nav aria-label="Main navigation"><a class="brand" href="#overview">SKYTRACE <b>OPTICS</b></a><a href="#engine">Optical engine</a><a href="#atmosphere">Atmosphere</a><a href="#equipment">Equipment</a><a href="#field">Field lab</a><a href="#research">Research</a><a href="../">Portfolio ↗</a></nav>
+<header><nav aria-label="Main navigation"><a class="brand" href="#overview">SKYTRACE <b>OPTICS</b></a><a href="#atmosphere">Atmosphere</a><a href="#engine">Optical engine</a><a href="#equipment">Equipment</a><a href="#field">Field lab</a><a href="#research">Research</a><a href="../">Portfolio ↗</a></nav>
 </header>
 <main>
 <section class="hero" id="overview">
 <div>
-<div class="eyebrow">Engineering prototype / <span id="release">v0.2</span>
+<div class="eyebrow">Engineering prototype / <span id="release">v0.3</span>
 </div>
 <h1>Predict the shot.<br>Before you take it.</h1>
-<p id="profile-summary">Estimate how much of the frame an aircraft will fill, compare shutter speeds and log field observations for CSV export.</p>
-<p>SkyTrace Optics is my independent follow-up to <a href="../skytrace-live/">SkyTrace Live</a>, our team’s aircraft identification project at SYNCS HACK 2026.</p>
-<div class="actions"><a class="btn" href="#engine">Open optical engine</a><a href="../skytrace.html">Project story ↗</a>
+<p id="profile-summary">Compare 24 hours of weather for heat haze risk, plan framing and motion blur, and test the estimates against your own field observations.</p>
+<p>SkyTrace Optics is my independent follow-up to <a href="../skytrace-live/">SkyTrace Live</a>, our team’s aircraft identification project at SYNCS HACK 2026. <a href="../skytrace.html">Project story ↗</a></p>
+<div class="actions"><a class="btn" href="#atmosphere">Plan around heat haze ↓</a><a href="#engine">Open optical engine ↓</a>
 </div>
 </div>
 <figure>
@@ -38,8 +39,92 @@ select{max-width:100%}label{min-width:0}
     <figcaption>Example · A350-900 broadside on a Sony α1 II. The span shows projected pixels across the fuselage.</figcaption>
 </figure>
 </section>
+<section id="atmosphere">
+  <div class="eyebrow">01 / Atmosphere · Experimental</div>
+  <div class="wx-heading">
+    <h2>Heat haze planner</h2>
+    <div id="modes" role="group" aria-label="Weather source">
+      <button data-mode="sample" aria-pressed="true">Example</button>
+      <button data-mode="forecast" aria-pressed="false">Forecast</button>
+      <button data-mode="manual" aria-pressed="false">Manual</button>
+    </div>
+  </div>
+  <div class="panel wx">
+    <div id="sample-controls" class="wx-flex">
+      <span>Illustrative summer day · Synthetic data</span>
+      <button id="choose-forecast">Check a location ↗</button>
+    </div>
+    <div id="forecast-controls" hidden>
+      <form id="search-form" class="wx-flex">
+        <label>City or latitude, longitude<input type="search" id="place" placeholder="Sydney or -33.94, 151.18" maxlength="90" required></label>
+        <button class="primary" id="search-weather">Search</button>
+        <button type="button" id="sydney">Sydney Airport</button>
+      </form>
+      <div id="places" class="wx-flex"></div>
+      <p class="note">Only submitted places or coordinates go to Open-Meteo. Weather model data and place search by <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Risk labels are calculated here.</p>
+    </div>
+    <div id="manual-controls" hidden>
+      <div class="wx-fields">
+        <label>Air (°C)<input id="air-input" type="number" min="-90" max="65" step="any" required placeholder="24"></label>
+        <label>Surface (°C)<input id="ground-input" type="number" min="-100" max="110" step="any" required placeholder="32"></label>
+        <label>Wind (km/h)<input id="breeze-input" type="number" min="0" max="350" step="any" placeholder="Optional"></label>
+        <label>Air 1 h ago (°C)<input id="earlier-input" type="number" min="-90" max="65" step="any" placeholder="Optional"></label>
+      </div>
+    </div>
+    <p id="wx-status" role="status"></p>
+    <div class="wx-layout">
+      <div class="geometry">
+        <h3>Line of sight</h3>
+        <div class="wx-fields">
+          <label>Distance (m)<input id="range-m" type="number" min="1" max="1000000" step="1" value="1500" required></label>
+          <label>Surface type<select id="terrain"><option>Unknown</option><option>Asphalt / concrete</option><option>Grass</option><option>Water</option><option>Mixed / other</option></select></label>
+          <label>Camera height (m)<input id="height-a" type="number" min="0" max="100000" step="any" value="1.6" required></label>
+          <label>Subject height (m)<input id="height-b" type="number" min="0" max="100000" step="any" value="20" required></label>
+        </div>
+        <svg id="pathplot" viewBox="0 0 340 116" role="img" aria-label="Schematic side view of the line of sight above level ground">
+          <rect id="layer" x="0" width="340" y="54" height="46" fill="#244556"/>
+          <path d="M0 100H340" stroke="#78a4ae"/>
+          <path id="boundary" stroke="#6ea2ae" stroke-dasharray="4 5"/>
+          <path id="ray" stroke="#adc1d5" stroke-width="2"/>
+          <path id="low-ray" stroke="#ffbd75" stroke-width="3"/>
+          <g fill="#fff"><circle id="pt-a" cx="20" cy="94" r="4"/><circle id="pt-b" cx="320" cy="16" r="4"/></g>
+          <text x="12" y="16" fill="#adc1d5" font-size="11">SIDE VIEW · SCHEMATIC</text>
+        </svg>
+        <div class="wx-flex"><strong id="lowpath">—</strong><span class="note">below 10 m</span></div>
+        <p class="note">Heights above level ground. Distance is shared with the <a href="#engine">optical engine</a>.</p>
+        <p id="terrain-note" class="note"></p>
+      </div>
+      <div class="outlook">
+        <div id="timeline">
+          <div class="wx-flex"><h3>24-hour outlook</h3><span class="note" id="zone"></span></div>
+          <div id="hours" role="group" aria-label="Choose an hour"></div>
+          <p class="note">Bar height shows the absolute surface–air gap. Shaded columns indicate night. Select an hour for details.</p>
+          <button type="button" id="best"></button>
+        </div>
+        <div id="selected" aria-live="polite">
+          <div class="wx-flex"><strong id="when"></strong><strong id="band"></strong></div>
+          <div class="wx-data">
+            <div>Air<strong id="wx-air">—</strong></div>
+            <div>Surface<strong id="wx-ground">—</strong></div>
+            <div>Gap<strong id="wx-gap">—</strong></div>
+            <div>Wind<strong id="wx-wind">—</strong></div>
+          </div>
+          <p id="drivers"></p>
+          <p id="advice"></p>
+        </div>
+        <a id="to-lab" href="#field" hidden>Record this comparison in Field Lab ↓</a>
+      </div>
+    </div>
+    <details>
+      <summary>How to read these estimates</summary>
+      <p>This experimental screen looks for a warm surface along a low line of sight. It does not calculate optical turbulence, a probability, visibility or sharpness. The 10 m layer and thresholds below are working assumptions awaiting field tests. Terrain, exhaust and local conditions can change the result.</p>
+      <p>We compare the surface with air at 2 m. A warm gap of at least 3 °C over 100 m or more of low path means “Watch”. At least 8 °C over 500 m means “Elevated”. Smaller exposures read “Lower”. A surface at least 3 °C colder than the air is flagged separately for a possible inversion. Missing temperatures have no rating.</p>
+      <p>The daylight shortcut picks the lowest available band, then the smallest absolute temperature gap, then the earliest hour. It excludes possible inversions and incomplete hours. Wind at 10 m and the preceding hour’s air temperature change give context only. Neither reliably describes mixing along the whole path. Surface type changes the field advice. The model grid cannot distinguish individual runways or patches of grass.</p>
+    </details>
+  </div>
+</section>
 <section id="engine">
-<div class="eyebrow">01 / Working module
+<div class="eyebrow">02 / Optical model
 </div>
 <h2>Optical engine</h2>
 <div class="grid">
@@ -95,31 +180,6 @@ select{max-width:100%}label{min-width:0}
 </div>
 </div>
 </section>
-<section id="atmosphere">
-<div class="eyebrow">02 / Research roadmap
-</div>
-<h2>Atmospheric intelligence</h2>
-<div class="cards">
-<div class="panel">
-<div class="tag">Planned
-</div>
-<h3>Heat haze risk</h3>
-<p>Explore surface heating, wind and near-ground optical path length as predictors of turbulence risk.</p>
-</div>
-<div class="panel">
-<div class="tag">Planned
-</div>
-<h3>Environmental inputs</h3>
-<p>Weather observations, terrain and surface type. Live data is planned. Use the Field Lab to record observations for future calibration.</p>
-</div>
-<div class="panel">
-<div class="tag">Validation required
-</div>
-<h3>Field calibration</h3>
-<p>Compare predictions with controlled photo sequences. No sharpness forecast until a model is validated.</p>
-</div>
-</div>
-</section>
 <section id="equipment">
 <div class="eyebrow">03 / Prototype dataset
 </div>
@@ -141,12 +201,17 @@ select{max-width:100%}label{min-width:0}
 <p class="note">Sony α1 II sensor and image dimensions checked against <a href="https://www.sony.com.au/electronics/support/e-mount-body-ilce-1-series/ilce-1m2/specifications">Sony specifications</a>. Lens ranges and other profiles are nominal; the lens selection does not validate aperture compatibility, teleconverters or optical MTF.</p>
 </section>
 <section id="field">
-<div class="eyebrow">04 / Working module
+<div class="eyebrow">04 / Field observations
 </div>
 <h2>Field lab</h2>
-<p class="section-intro">Capture a snapshot of the optical model and record your observed conditions. Build a repeatable dataset before attempting a heat-haze or sharpness prediction. Records stay in this browser until exported.</p>
+<p class="section-intro">Capture a snapshot of the optical model and record your observed conditions. Compare the experimental heat haze estimate with what you saw. Enter actual conditions below. Forecast values are kept in separate columns. Records stay in this browser until exported.</p>
 <div class="panel">
 <div class="fields">
+<div class="full">
+<p id="lab-weather" class="note" role="status"></p>
+<label id="attach-row"><input id="attach" type="checkbox" disabled>Include the selected atmosphere estimate in this record</label>
+<a class="small-link" href="#atmosphere">Change conditions ↑</a>
+</div>
 <label>Observation date<input id="obsdate" type="date"></label>
 <label>Air temperature (°C, optional)<input id="temp" type="number" min="-80" max="65" step="0.1" placeholder="e.g. 24"></label>
 <label>Wind (km/h, optional)<input id="wind" type="number" min="0" max="300" step="0.1" placeholder="e.g. 12"></label>
@@ -174,13 +239,13 @@ select{max-width:100%}label{min-width:0}
 <div class="actions"><button class="primary" id="saveobs">Save observation</button><button id="exportobs">Export CSV</button><button id="clearobs">Clear records</button>
 </div>
 <p class="note" id="obsstatus" role="status"></p>
-<div class="table-scroll"><table><thead><tr><th>Date</th><th>Camera</th><th>Focal</th><th>Distance</th><th>Haze</th><th>Sharpness</th><th>Notes</th></tr></thead><tbody id="obsrows"></tbody></table>
+<div class="table-scroll"><table><thead><tr><th>Date</th><th>Camera</th><th>Focal</th><th>Distance</th><th>Estimate</th><th>Observed haze</th><th>Sharpness</th><th>Notes</th></tr></thead><tbody id="obsrows"></tbody></table>
 </div>
 </div>
 <p class="note">No image files are uploaded. Subjective sharpness and haze ratings are observations, not calibrated optical measurements. Export CSV for backup; browser storage can be cleared by the device.</p>
 </section>
 <section id="research">
-<div class="eyebrow">05 / Transparent methodology
+<div class="eyebrow">05 / Methodology
 </div>
 <h2>Research & limitations</h2>
 <div class="panel">
@@ -188,12 +253,13 @@ select{max-width:100%}label{min-width:0}
 <p class="formula">Lprojected = L × sin(θ)<br>fill = f × Lprojected / (d × sensor width)<br>pixel span = fill × horizontal pixels<br>blur = (f / sensor width) × (v⊥ / d) × t × horizontal pixels × (1 − tracking fraction)<br>Airy diameter = 2.44 × wavelength × f-number</p>
 <p>All focal and sensor dimensions use millimetres; subject distance and length use metres. Transverse velocity is converted from km/h to m/s. Angular field of view uses 2 × atan(sensor width / (2f)). Airy diameter uses an ideal circular aperture at 550 nm, reported in micrometres and horizontal pixel pitches. Tracking compensation is a user-supplied approximation and does not account for aircraft rotation or camera shake. The end-on geometry is intentionally excluded; the model does not estimate lens MTF, atmospheric turbulence, autofocus accuracy, rolling shutter or sensor noise.</p>
 <h3>Next experimental milestone</h3>
-<p>Collect matched image sequences with known focal length, shutter speed, target distance and environmental conditions; assess residual errors before integrating any predictive model.</p>
+<p>Collect matched image sequences with the same camera settings and distance. Compare visible shimmer with the experimental risk labels before revising the thresholds. The optical engine keeps diffraction and motion separate from atmospheric effects.</p>
 </div>
 </section>
-<footer>SkyTrace Optics · Independent prototype by Chenrui Zhang · <a href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics">Source on GitHub</a><br>Not a flight navigation or aviation safety tool. No live aircraft data, weather data, or photo uploads. Field records are stored locally when browser storage is available.
+<footer>SkyTrace Optics · Independent prototype by Chenrui Zhang · <a href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics">Source on GitHub</a><br>Not a flight navigation or aviation safety tool. Forecasts are requested on demand. No live aircraft data or photo uploads. Field records are stored locally when browser storage is available.
 </footer>
 </main>
+<script src="atmosphere.js?v=0.3"></script>
 <script>'use strict';
 const cameras={sony:{w:35.9,h:24,p:8640,ph:5760},hassy:{w:43.8,h:32.9,p:11656,ph:8742},apsc:{w:23.5,h:15.6,p:6000,ph:4000}};
 const lenses={sony:[['FE 100–400 mm GM',100,400],['FE 200–600 mm G',200,600],['FE 70–200 mm GM II',70,200]],hassy:[['XCD 45P',45,45],['XCD 20–35E',20,35],['XCD 35–100E',35,100],['XCD 75P',75,75]],apsc:[]};
@@ -216,13 +282,14 @@ const warnings=[];if(a.angle===0)warnings.push('End-on subject dimensions are no
 snapshot={camera:label('camera'),lens:label('lens'),subject:label('aircraft'),length_m:a.L,distance_m:a.d,focal_mm:a.f,angle_deg:a.angle,speed_kmh:a.v,shutter_denominator:a.N,tracking_pct:a.tracking,aperture:a.aperture,sensor_width_mm:a.w,horizontal_pixels:a.p,target_fill_pct:a.r*100,blur_tolerance_px:a.tol,predicted_fill_pct:+(s.fill*100).toFixed(3),predicted_span_px:+s.px.toFixed(3),predicted_blur_px:+s.blur.toFixed(3),airy_diameter_px:+s.airyPx.toFixed(3)};$('saveobs').disabled=false;
 }
 $('aircraft').addEventListener('change',()=>{if($('aircraft').value!=='custom')$('length').value=$('aircraft').value;update();});$('length').addEventListener('input',()=>{$('aircraft').value='custom';});$('camera').addEventListener('change',()=>{lensOptions(true);update();});$('lens').addEventListener('change',()=>{const l=lenses[$('camera').value][Number($('lens').value)];if(l)$('focal').value=l[2];update();});for(const id of inputs)$(id).addEventListener('input',update);
+const weatherSnapshot = typeof Atmosphere==='undefined' ? () => ({}) : Atmosphere.init();
 const storageKey='skytrace.optics.field.v02';let records=[],storageOK=true;try{const old=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(old))records=old;}catch(e){storageOK=false;}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(records));storageOK=true;}catch(e){storageOK=false;}}
-function render(){const body=$('obsrows');body.replaceChildren();for(const r of records){const tr=body.insertRow();[r.date,r.camera,r.focal_mm+' mm',r.distance_m+' m',r.haze,r.sharpness,r.notes].forEach((x,i)=>{const cell=tr.insertCell();cell.textContent=x??'';if(i===6)cell.className='notes';});}if(!records.length){const cell=body.insertRow().insertCell();cell.colSpan=7;cell.textContent='No observations yet.';}$('exportobs').disabled=$('clearobs').disabled=!records.length;}
+function render(){const body=$('obsrows');body.replaceChildren();for(const r of records){const tr=body.insertRow();[r.date,r.camera,r.focal_mm+' mm',r.distance_m+' m',r.heat_screen||'—',r.haze,r.sharpness,r.notes].forEach((x,i)=>{const cell=tr.insertCell();cell.textContent=x??'';if(i===7)cell.className='notes';});}if(!records.length){const cell=body.insertRow().insertCell();cell.colSpan=8;cell.textContent='No observations yet.';}$('exportobs').disabled=$('clearobs').disabled=!records.length;}
 const now=new Date();$('obsdate').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-$('saveobs').addEventListener('click',()=>{if(!snapshot)return;if(!$('obsdate').value||!['obsdate','temp','wind'].every(id=>$(id).validity.valid)){$('obsstatus').textContent='Check the date and environmental inputs.';return;}const r={date:$('obsdate').value,...snapshot,temp_c:$('temp').value===''?'':num('temp'),wind_kmh:$('wind').value===''?'':num('wind'),surface:$('surface').value,haze:$('haze').value,sharpness:$('sharp').value,notes:$('obsnotes').value};records.push(r);persist();render();$('obsstatus').textContent=storageOK?'Observation saved on this device.':'Observation held in memory only. Export CSV before leaving.';});
+$('saveobs').addEventListener('click',()=>{if(!snapshot)return;if(!$('obsdate').value||!['obsdate','temp','wind'].every(id=>$(id).validity.valid)){$('obsstatus').textContent='Check the date and environmental inputs.';return;}const r={date:$('obsdate').value,...snapshot,...weatherSnapshot(),temp_c:$('temp').value===''?'':num('temp'),wind_kmh:$('wind').value===''?'':num('wind'),surface:$('surface').value,haze:$('haze').value,sharpness:$('sharp').value,notes:$('obsnotes').value};records.push(r);persist();render();$('obsstatus').textContent=storageOK?'Observation saved on this device.':'Observation held in memory only. Export CSV before leaving.';});
 function csvCell(v){let s=String(v??'');if(typeof v==='string'&&/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
-$('exportobs').addEventListener('click',()=>{if(!records.length)return;const keys=Object.keys(records[0]);const csv=[keys.map(csvCell).join(','),...records.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='skytrace-field-observations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('exportobs').addEventListener('click',()=>{if(!records.length)return;const keys=typeof Atmosphere==='undefined'?[...new Set(records.flatMap(r=>Object.keys(r)))]:Atmosphere.csvKeys(records);const csv=[keys.map(csvCell).join(','),...records.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='skytrace-field-observations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 $('clearobs').addEventListener('click',()=>{if(!confirm('Delete all local observations? Export a backup first.'))return;records=[];persist();render();$('obsstatus').textContent='Records cleared from this session.';});
 lensOptions();update();render();if(!storageOK)$('obsstatus').textContent='Local storage unavailable. Export observations before leaving.';
 }
