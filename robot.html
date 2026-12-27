@@ -7,6 +7,8 @@
   <title>Autonomous Maze Robot | Zach Zhang</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/portfolio-photos.css?v=maze">
+  <script defer src="assets/portfolio-photos.js?v=maze"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +23,12 @@
           <div class="meta"><span>University of Sydney · ELEC1601</span><span>Arduino · IR sensing · Servo control</span></div><div class="intro-links">
           <a class="button primary" href="https://github.com/zchenrui712-cell/elec1601-maze-robot#arduino-sketches">View Arduino sketches <span aria-hidden="true">↗</span></a>
         </div></div>
-          <figure><img src="assets/robot.svg" width="640" height="360" alt="Illustration of a robot in a maze"><figcaption>Concept illustration</figcaption></figure>
+          <figure class="portfolio-photo maze-photo">
+            <a href="assets/photos/elec1601-maze-robot.webp" data-enlarge>
+              <img src="assets/photos/elec1601-maze-robot.webp" width="550" height="447" fetchpriority="high" alt="Overhead view of robot 10 between two parallel maze walls">
+            </a>
+            <figcaption><span>Our ELEC1601 robot in the test maze.</span> <a href="assets/photos/elec1601-maze-robot.webp">Full photo ↗</a></figcaption>
+          </figure>
         </section>
         <section class="detail-section"><p class="eyebrow">01 / Question</p><div><h2>What the project asks</h2><p>A robot operating in a physical maze has to make movement decisions from incomplete sensor readings. The project combines sensing and motor control so behaviour can be tested on the robot as well as inspected in the program.</p></div></section>
         <section class="detail-section"><p class="eyebrow">02 / Approach</p><div><h2>How it works</h2><p>The Arduino interprets IR sensor readings for nearby walls and controls the servos. A state variable allows a navigation decision to depend on an earlier event. Timer logic uses elapsed time as a separate input to a decision.</p><h3 class="research-code-heading">Course requirements</h3>

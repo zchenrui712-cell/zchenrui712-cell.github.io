@@ -16,6 +16,11 @@
   document.body.append(viewer);
   const [close, previous, next] = viewer.querySelectorAll('button');
   const image = viewer.querySelector('img');
+  if (links.length === 1) {
+    previous.hidden = next.hidden = true;
+    viewer.querySelector('header span').hidden = true;
+    viewer.querySelector('header').style.justifyContent = 'flex-end';
+  }
   let current = 0;
 
   function display(index) {
@@ -40,6 +45,7 @@
   previous.onclick = () => display(current - 1);
   next.onclick = () => display(current + 1);
   viewer.addEventListener('keydown', event => {
+    if (links.length === 1) return;
     if (event.key === 'ArrowLeft') previous.click();
     if (event.key === 'ArrowRight') next.click();
   });

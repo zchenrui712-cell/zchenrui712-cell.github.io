@@ -56,3 +56,26 @@ body:has(.photo-view[open]) { overflow: hidden; }
   .top .brand img { width: 28px; height: 28px; }
   .section-top { flex-wrap: wrap; }
 }
+
+/* Keep the entire original WebP available in the viewer. Centre the maze within its white margins. */
+.maze-preview, .maze-photo > a { overflow: hidden; position: relative; background: white; }
+.maze-preview { aspect-ratio: 16 / 9; border-radius: 9px 9px 0 0; }
+.maze-photo { width: min(100%, 420px); justify-self: center; }
+.maze-photo > a { aspect-ratio: 420 / 404; }
+.maze-preview img, .detail-hero .maze-photo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+.maze-preview img { width: 108%; transform: translate(-44.36%, -57.2%); }
+.detail-hero .maze-photo img { width: 130.96%; transform: translate(-44.36%, -49.22%); }
+.maze-photo figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; }
+.maze-photo figcaption a { color: var(--green); text-underline-offset: 3px; }
+@media (max-width: 660px) {
+  .maze-preview { aspect-ratio: 1.95; }
+}
