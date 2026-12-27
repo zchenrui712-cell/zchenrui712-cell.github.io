@@ -7,6 +7,8 @@
   <title>Engineering &amp; Research Portfolio | Zach Zhang</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css?v=awards-contact">
+  <link rel="stylesheet" href="assets/portfolio-photos.css">
+  <script defer src="assets/portfolio-photos.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -16,31 +18,36 @@
   </div></header>
 
   <main id="main" class="wrap">
-    <section class="intro" aria-labelledby="intro-title"><div>
+    <section class="intro profile-hero" aria-labelledby="intro-title"><div>
       <p class="eyebrow"><span class="dot"></span> Engineering &amp; research portfolio</p>
       <h1 id="intro-title">Zach Zhang<span class="period">.</span></h1>
-      <p class="lead">I’m a first-year Electrical Engineering Honours student at the University of Sydney, specialising in Intelligent Information Engineering.</p>
-      <p class="intro-summary">Through the Physics SSP, I worked with Professor Zdenka Kuncic and Dr Henry Westmacott on neuromorphic computing, studying how simulated nanowire networks represent handwritten digits.</p>
+      <p class="lead">I’m entering my second year of Electrical Engineering (Honours) at the University of Sydney, specialising in Intelligent Information Engineering.</p>
+      <p class="intro-summary">In the Physics Special Studies Program, I worked with Professor Zdenka Kuncic and Dr Henry Westmacott to study how simulated nanowire networks represent handwritten digits.</p>
       <div class="intro-links">
         <a class="button primary" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="nwn.html#results">SSP research results <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <aside class="intro-note" aria-labelledby="background-title">
-      <h2 class="eyebrow" id="background-title">Academic background</h2>
+    <figure class="portfolio-photo profile-photo">
+        <a href="assets/photos/zach-at-sunset.webp" data-enlarge>
+          <img src="assets/photos/zach-at-sunset.webp" width="1278" height="960" fetchpriority="high" alt="Zach Zhang photographing a landscape at sunset">
+        </a>
+        <figcaption><span>In the field at sunset</span><a href="skytrace.html">Photography &amp; SkyTrace Optics ↗</a></figcaption>
+      </figure>
+    </section>
+    <aside class="academic-strip" aria-label="Academic background">
       <ul class="academic-highlights">
-        <li><strong>Dalyell Scholar</strong><br>University of Sydney · 2027 cohort</li>
-        <li><strong>Distinction (80.125 average)</strong><br>First-year WAM · 2026</li>
-        <li><strong>2026 ACAA All-Rounder Student Award finalist</strong><br>Australia China Alumni Association</li>
-        <li>Two national third prizes in China’s National Mathematics Ability Assessment for Secondary School Students (2019 and 2020), and school-level first prizes for academic progress in physics and chemistry.</li>
+        <li><strong>Dalyell Scholar</strong>University of Sydney · 2027 cohort</li>
+        <li><strong>Distinction (80.125 average)</strong>First-year WAM · 2026</li>
+        <li><strong>ACAA All-Rounder Student Award</strong><a href="#awards">2026 finalist · Awards ceremony ↓</a></li>
       </ul>
-    </aside></section>
+    </aside>
     <section id="work" class="work" aria-labelledby="work-title"><div class="section-top"><h2 id="work-title">Selected projects</h2><span class="eyebrow">Sydney · 2026</span></div><div class="cards"><article class="card nwn">
       <a class="card-overview" href="nwn.html">
         <div class="card-art card-art-samples"><img src="assets/research/mnist-pilot-inputs.png" alt="MNIST samples from the 15-image pilot study" width="969" height="591"><span class="card-index">01 / 03</span></div>
-        <div class="card-copy"><p class="eyebrow">Research</p><h3>Neuromorphic Nanowire Networks</h3><p>A simulation study of how a nanowire network transforms MNIST handwritten-digit inputs.</p><span class="card-tag">University of Sydney SSP (Special Study Program) <span aria-hidden="true">↗</span></span></div>
+        <div class="card-copy"><p class="eyebrow">Research</p><h3>Neuromorphic Nanowire Networks</h3><p>A simulation study of how a nanowire network transforms MNIST handwritten-digit inputs.</p><span class="card-tag">Physics Special Studies Program · University of Sydney <span aria-hidden="true">↗</span></span></div>
       </a>
-      <div class="card-actions"><a href="nwn.html#results">View results <span aria-hidden="true">↗</span></a><a href="https://github.com/zchenrui712-cell/nwn-ssp" aria-label="Neuromorphic Nanowire Networks on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+      <div class="card-actions"><a href="nwn.html#results">View results <span aria-hidden="true">↗</span></a><a href="nwn.html#field-trip">SSP trip <span aria-hidden="true">↗</span></a><a href="https://github.com/zchenrui712-cell/nwn-ssp" aria-label="Neuromorphic Nanowire Networks on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </article>
 <article class="card robot">
       <a class="card-overview" href="robot.html">
@@ -58,6 +65,8 @@
     </article></div></section>
     <section id="awards" class="awards" aria-labelledby="awards-title">
       <div class="section-top"><h2 id="awards-title">Awards &amp; distinctions</h2></div>
+      <div class="award-layout">
+      <div class="award-list">
       <div class="award-year">
         <h3>2026</h3>
         <ul>
@@ -94,6 +103,14 @@
             <li>National Third Prize, 2019 edition (Grade 7)</li>
           </ul>
         </div>
+      </div>
+      </div>
+      <figure class="portfolio-photo ceremony-photo">
+        <a href="assets/photos/acaa-ceremony.webp" data-enlarge>
+          <img src="assets/photos/acaa-ceremony.webp" width="1447" height="1087" loading="lazy" decoding="async" alt="Zach Zhang at the Australia China Alumni Awards Ceremony">
+        </a>
+        <figcaption><strong>2026 ACAA Awards Ceremony</strong>All-Rounder Student Award finalist</figcaption>
+      </figure>
       </div>
     </section>
   </main>
