@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>SkyTrace responsive layout test</title>
+<style>body{font:14px system-ui;background:#dce4ea}iframe{border:0;margin-right:14px;vertical-align:top}div{display:flex}iframe{flex:none}</style>
+<p>Check horizontal overflow at 375 and 768 CSS pixels. Navigate inside either preview to test a tool.</p>
+<div><iframe title="Phone" width="375" height="812" src="../index.html"></iframe><iframe title="Tablet" width="768" height="900" src="../index.html"></iframe></div>
+<script>
+for(const frame of document.querySelectorAll('iframe'))frame.onload=()=>{
+ const win=frame.contentWindow;
+ function inspect(){
+   const root=win.document.documentElement;
+   frame.style.outline=root.scrollWidth>root.clientWidth?'2px solid red':'2px solid green';
+   frame.setAttribute('aria-label',frame.title+' '+root.scrollWidth+' / '+root.clientWidth);
+ }
+ new ResizeObserver(inspect).observe(win.document.body);
+ win.addEventListener('hashchange',inspect);inspect();
+}
+</script></html>

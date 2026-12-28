@@ -22,25 +22,59 @@ select{max-width:100%}label{min-width:0}
 <link rel="stylesheet" href="photo.css?v=0.4">
 <link rel="stylesheet" href="gear.css?v=0.5">
 <link rel="stylesheet" href="burst.css?v=0.6">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="design.css?v=0.7">
 </head>
 <body>
-<header><nav aria-label="Main navigation"><a class="brand" href="#overview">SKYTRACE <b>OPTICS</b></a><a href="#burst">Burst Lab</a><a href="#photos">Photo Lab</a><a href="#atmosphere">Atmosphere</a><a href="#engine">Optical engine</a><a href="#equipment">Equipment</a><a href="#field">Field lab</a><a href="#research">Research</a><a href="../">Portfolio ↗</a></nav>
-</header>
+<header><nav aria-label="Main navigation">
+<a class="brand" href="#overview"><img src="icon.svg" width="36" height="36" alt="">SkyTrace <b>Optics</b></a>
+<div class="nav-links"><a href="#overview">Guide</a><a href="#advisor">Shot advisor</a><a href="#equipment">Equipment</a><a href="#photos">Photo Lab</a><a href="#burst">Burst Lab</a></div>
+<button id="open-menu" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>All tools <kbd>/</kbd></button>
+<button id="open-help" aria-haspopup="dialog" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button>
+</nav></header>
+<dialog id="palette" aria-labelledby="menu-title">
+<div class="lineup"><h2 id="menu-title">All tools</h2><button aria-label="Close menu" data-close>×</button></div>
+<input id="find-tool" type="search" autocomplete="off" placeholder="Search tools, e.g. shutter or heat haze" aria-label="Search tools">
+<div id="tool-list"></div><div class="note">↑ ↓ Move &nbsp; · &nbsp; Enter to open &nbsp; · &nbsp; Esc to close</div>
+</dialog>
+<dialog id="keys" aria-labelledby="keys-title">
+<div class="lineup"><h2 id="keys-title">Keyboard shortcuts</h2><button aria-label="Close shortcuts" data-close>×</button></div>
+<p><kbd>/</kbd> or <kbd>Ctrl / ⌘ K</kbd> &nbsp; Find a tool</p><p><kbd>?</kbd> &nbsp; Show shortcuts &nbsp; &nbsp; <kbd>Esc</kbd> &nbsp; Close</p>
+<div id="key-list"></div><label class="check"><input type="checkbox" checked id="use-keys">Enable single-key shortcuts outside form fields</label>
+</dialog>
 <main>
-<section class="hero" id="overview">
-<div>
-<div class="eyebrow">Engineering prototype / <span id="release">v0.6</span>
+<section id="overview">
+<div class="cover">
+<img id="cover-photo" src="images/pond.webp" alt="A silver pool between dunes under a blue sky" fetchpriority="high">
+<div class="story">
+<div class="eyebrow">Long-range photography &nbsp; / &nbsp; <span id="release">v0.7</span></div>
+<h1>Plan the shot.<br><em>Study the frame.</em></h1>
+<p id="profile-summary">Choose a focal length and shutter speed for a distant subject. Compare detail and motion across frames after the shoot.</p>
+<div class="calls"><a href="#advisor">Plan a shot &nbsp; →</a><a href="#photos">Compare photos</a></div>
 </div>
-<h1>Predict the shot.<br>Before you take it.</h1>
-<p id="profile-summary">Plan a long-range shot, compare camera setups and track local movement across a burst of images. Burst Lab runs in the browser and pairs field measurements with temperature readings.</p>
-<p>SkyTrace Optics is my independent follow-up to <a href="../skytrace-live/">SkyTrace Live</a>, our team’s aircraft identification project at SYNCS HACK 2026. <a href="../skytrace.html">Project story ↗</a></p>
-<div class="actions"><a class="btn" href="#burst">Try Burst Lab ↓</a><a href="#equipment">Compare setups ↓</a><a href="#photos">Photo Lab ↓</a><a href="#atmosphere">Heat haze planner ↓</a><a href="#engine">Optical engine ↓</a>
+<div class="slides"><span id="slide-count" aria-live="polite">01 / 03</span><button id="prev-photo" aria-label="Previous photograph">←</button><button id="next-photo" aria-label="Next photograph">→</button></div>
 </div>
+<div class="lineup guide-title"><h2>Tool guide</h2><button id="search-link">Search all tools &nbsp; <kbd>/</kbd></button></div>
+<div class="features">
+<a href="#advisor"><img src="../assets/airbus-a320-sharklets.jpg" alt="Airbus A320 in flight"><div><small>Before shooting</small><h3>Shot advisor</h3>Match framing and shutter speed to your subject, lens and distance.</div></a>
+<a href="#photos"><img src="images/bird.webp" alt="A small white bird among trees and sand"><div><small>After shooting</small><h3>Photo Lab</h3>Compare two photos side by side and inspect fine detail at the same scale.</div></a>
+<a href="#burst"><img src="images/tree.webp" alt="An out-of-focus tree frames the distant landscape"><div><small>Sequence analysis</small><h3>Burst Lab</h3>Track how a fixed scene shifts across a burst. Try the built-in example.</div></a>
 </div>
-<figure>
-    <img src="../assets/skytrace-optics.svg" alt="A side-on aircraft fills about half of the frame width.">
-    <figcaption>Example · A350-900 broadside on a Sony α1 II. The span shows projected pixels across the fuselage.</figcaption>
-</figure>
+<div class="directory" id="directory"></div>
+<p>SkyTrace Optics is my independent follow-up to <a href="../skytrace-live/">SkyTrace Live</a>, the aircraft identification project my team built at SYNCS HACK 2026. <a href="../skytrace.html">Project story ↗</a></p>
+<p class="note">Landscapes by <a href="https://preeminent-pithivier-9ef847.netlify.app/">Zach Zhang · Photography portfolio ↗</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Airbus_A320-214,_Airbus_Industrie_JP7617615.jpg">A320 by Pedro Aragão</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+</section>
+<section id="advisor">
+<div class="eyebrow">Before shooting</div><h2>Shot advisor</h2>
+<p>Set the framing you want. Compare lens and converter combinations before applying one to the <a href="#engine">optical engine</a>.</p>
+<div class="grid"><div class="panel">
+<h3>Camera &amp; scene</h3><div id="quick" class="fields"></div>
+<p class="note">Use the speed across your view. Tracking is the estimated fraction of that motion you follow. These inputs are shared with the optical engine.</p>
+</div><div><div class="panel">
+<div class="lineup"><h3>Suggested settings</h3><label>Fastest shutter (1/N s)<select id="limit"><option>1000</option><option>2000</option><option>4000</option><option selected>8000</option><option>16000</option><option>32000</option></select></label></div>
+<label class="check"><input id="converters" type="checkbox" checked>Include compatible teleconverters</label>
+<div id="suggest" aria-live="polite"></div>
+<p class="note">Fastest shutter is a user-set denominator in 1/N s. We test one focal length per setup, keeping the current aperture where possible. Check exposure, available shutter steps and actual lens limits on the camera.</p>
+</div><div class="panel weather-note"><h3>Check the air path</h3><p>Even a short exposure can show detail lost to heat shimmer. Compare times and camera heights separately before leaving.</p><a href="#atmosphere">Open heat haze planner →</a></div></div></div>
 </section>
 <section id="burst" aria-labelledby="br-title">
   <div class="eyebrow">Burst Lab / Experimental</div>
@@ -90,7 +124,7 @@ select{max-width:100%}label{min-width:0}
   <div class="panel br-trend">
     <div class="br-line"><h3>Temperature gap and image quality</h3><label>Compare<select id="br-metric"><option value="burst_residual_px">Residual motion</option><option value="burst_laplacian">Image detail</option></select></label><select aria-label="Field series" id="br-series" hidden></select></div>
     <p id="br-trend-note"></p><div id="br-plot"></div>
-    <a class="small-link" href="#field">Review field observations ↓</a>
+    <a class="small-link" href="#field">Review field observations →</a>
   </div>
 </section>
 <section id="photos" aria-labelledby="photo-title">
@@ -147,7 +181,7 @@ select{max-width:100%}label{min-width:0}
 </section>
 
 <section id="atmosphere">
-  <div class="eyebrow">01 / Atmosphere · Experimental</div>
+  <div class="eyebrow">Atmosphere · Experimental</div>
   <div class="wx-heading">
     <h2>Heat haze planner</h2>
     <div id="modes" role="group" aria-label="Weather source">
@@ -219,7 +253,7 @@ select{max-width:100%}label{min-width:0}
           <p id="drivers"></p>
           <p id="advice"></p>
         </div>
-        <a id="to-lab" href="#field" hidden>Record this comparison in Field Lab ↓</a>
+        <a id="to-lab" href="#field" hidden>Record this comparison in Field Lab →</a>
       </div>
     </div>
     <details>
@@ -231,7 +265,7 @@ select{max-width:100%}label{min-width:0}
   </div>
 </section>
 <section id="engine">
-<div class="eyebrow">02 / Optical model
+<div class="eyebrow">Optical model
 </div>
 <h2>Optical engine</h2>
 <div class="grid">
@@ -242,7 +276,7 @@ select{max-width:100%}label{min-width:0}
 <label class="full">Lens<select id="lens"></select></label>
 <label>Sensor area<select id="crop-mode"><option value="full">Full sensor</option><option value="crop">APS-C crop</option></select></label>
 <label>Teleconverter<select id="tc"><option value="1">None</option><option value="1.4">Sony 1.4×</option><option value="2">Sony 2×</option></select></label>
-<div class="full"><p class="note" id="gear-info" aria-live="polite"></p><a class="small-link" href="#equipment">Compare setups ↓</a></div>
+<div class="full"><p class="note" id="gear-info" aria-live="polite"></p><a class="small-link" href="#equipment">Compare setups →</a></div>
 <label class="full">Aircraft<select id="aircraft">
 <option value="66.8">Airbus A350-900 · 66.8 m</option>
 <option value="72.7">Airbus A380-800 · 72.7 m</option>
@@ -288,8 +322,8 @@ select{max-width:100%}label{min-width:0}
 </div>
 </section>
 <section id="equipment">
-<div class="eyebrow">03 / Equipment</div>
-<div class="gear-top"><h2>Compare setups</h2><a href="#engine">Edit the scene ↑</a></div>
+<div class="eyebrow">Equipment</div>
+<div class="gear-top"><h2>Compare setups</h2><a href="#engine">Edit the scene →</a></div>
 <div class="panel">
 <div class="gear-top"><h3 id="gear-title"></h3><label>Compare on<select id="gear-camera"></select></label></div>
 <div id="gear-specs" class="gear-specs"></div>
@@ -311,7 +345,7 @@ select{max-width:100%}label{min-width:0}
 <p class="note">Use lens starts at the longest focal length and maximum aperture without a converter. Switching systems selects the first matching camera. Each profile links to the manufacturer. The library lists supported presets, independent of personal ownership.</p>
 </section>
 <section id="field">
-<div class="eyebrow">04 / Field observations
+<div class="eyebrow">Field observations
 </div>
 <h2>Field lab</h2>
 <p class="section-intro">Log one frame or one burst summary per row. Use the same sequence ID for a burst and a new ID when the light, time or setup changes. Leave unknown readings blank.</p>
@@ -341,11 +375,11 @@ select{max-width:100%}label{min-width:0}
 <select id="ph-choice" hidden><option value="A">Frame A</option><option value="B">Frame B</option></select>
 <label><input type="checkbox" id="ph-attach" disabled>Include photo measurements and EXIF settings</label>
 <p id="ph-field-info" role="status"></p>
-<a href="#photos">Inspect photos ↑</a> <button type="button" id="use-date" hidden>Copy capture date and time</button>
+<a href="#photos">Inspect photos →</a> <button type="button" id="use-date" hidden>Copy capture date and time</button>
 </div>
 <p id="lab-weather" class="note" role="status"></p>
 <label id="attach-row"><input id="attach" type="checkbox" disabled>Include the selected atmosphere estimate in this record</label>
-<a class="small-link" href="#atmosphere">Change conditions ↑</a>
+<a class="small-link" href="#atmosphere">Change conditions →</a>
 </div>
 <label>Observation date<input id="obsdate" type="date"></label>
 <label>Local time at site<input type="time" id="obs-time" step="1"></label>
@@ -388,20 +422,24 @@ select{max-width:100%}label{min-width:0}
 <p class="note">No image files are uploaded. Burst summaries contain measurements and image dimensions only, alongside your field entries. Photo metadata and crop scores are saved only when selected. Subjective sharpness and haze ratings are observations, not calibrated optical measurements. Export CSV for backup; browser storage can be cleared by the device.</p>
 </section>
 <section id="research">
-<div class="eyebrow">05 / Methodology
+<div class="eyebrow">Methodology
 </div>
 <h2>Research & limitations</h2>
 <div class="panel">
 <h3>Far-field pinhole approximation</h3>
 <p class="formula">Lprojected = L × sin(θ)<br>fill = f × Lprojected / (d × sensor width)<br>pixel span = fill × horizontal pixels<br>blur = (f / sensor width) × (v⊥ / d) × t × horizontal pixels × (1 − tracking fraction)<br>Airy diameter = 2.44 × wavelength × f-number</p>
 <p>All focal and sensor dimensions use millimetres; subject distance and length use metres. Transverse velocity is converted from km/h to m/s. Angular field of view uses 2 × atan(sensor width / (2f)). Airy diameter uses an ideal circular aperture at 550 nm, reported in micrometres and horizontal pixel pitches. Tracking compensation is a user-supplied approximation and does not account for aircraft rotation or camera shake. The end-on geometry is intentionally excluded; the model does not estimate lens MTF, atmospheric turbulence, autofocus accuracy, rolling shutter or sensor noise.</p>
+<h3>How the shot advisor ranks setups</h3>
+<p>For each converter we divide the target focal length by its magnification, round down to 0.1 mm and limit it to the bare lens range. A manual lens keeps its entered focal length. For variable zooms we use the long-end maximum aperture as a conservative limit away from the wide end. Actual zoom and aperture steps may differ.</p>
+<p>The suggested shutter is the first listed speed fast enough for the motion tolerance, capped at your limit. A zero motion estimate retains the current speed up to that cap. We prefer setups that fit the subject, then those that meet the blur limit, then the smallest framing error rounded to 0.1 percentage points. Ties favour lower magnification. This does not optimise exposure, autofocus, diffraction or atmospheric distortion.</p>
 <h3>Next experimental milestone</h3>
 <p>Collect matched image sequences with the same camera settings and distance. Compare visible shimmer with the experimental risk labels before revising the thresholds. The optical engine keeps diffraction and motion separate from atmospheric effects.</p>
 </div>
 </section>
-<footer>SkyTrace Optics · Independent prototype by Chenrui Zhang · <a href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics">Source on GitHub</a><br>Not a flight navigation or aviation safety tool. Forecasts are requested on demand. No live aircraft data or photo uploads. Field records are stored locally when browser storage is available.
+<footer><a href="#overview">← Tool guide</a> · <a href="../">Academic portfolio ↗</a> · SkyTrace Optics · Independent prototype by Chenrui Zhang · <a href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics">Source on GitHub</a><br>Not a flight navigation or aviation safety tool. Forecasts are requested on demand. No live aircraft data or photo uploads. Field records are stored locally when browser storage is available.
 </footer>
 </main>
+<script src="advisor.js?v=0.7"></script>
 <script src="gear.js?v=0.5"></script>
 <script defer src="photo.js?v=0.6"></script>
 <script defer src="burst.js?v=0.6"></script>
@@ -540,11 +578,11 @@ window.prepareExifSettings=()=>{
   }
   $('lens').value='custom';configureLens(true);
 };
-function update(){const c=Gear.sensor($('camera').value,isCrop()),valid=inputs.every(id=>$(id).value!==''&&$(id).validity.valid);snapshot=null;if(!valid){showSetups(null,currentLens());outputs.forEach(id=>$(id).textContent='—');$('plane').setAttribute('visibility','hidden');$('status').className='status warn';$('status').textContent='Enter valid values in all fields.';$('saveobs').disabled=$('obs-kind').value==='model';return;}
+function update(){const c=Gear.sensor($('camera').value,isCrop()),valid=inputs.every(id=>$(id).value!==''&&$(id).validity.valid);snapshot=null;if(!valid){advisor.render(null);showSetups(null,currentLens());outputs.forEach(id=>$(id).textContent='—');$('plane').setAttribute('visibility','hidden');$('status').className='status warn';$('status').textContent='Enter valid values in all fields.';$('saveobs').disabled=$('obs-kind').value==='model';return;}
 const scene={L:num('length'),d:num('distance'),f:num('focal'),angle:num('angle'),v:num('speed'),N:num('shutter'),r:num('fill')/100,tol:num('tolerance'),tracking:num('tracking'),aperture:num('aperture')};
 const l=currentLens(),kit=Gear.config(l,num('tc'),scene.f,scene.aperture);
 const a={...c,...scene,...kit},s=calculate(a);
-showSetups(scene,l,kit);
+showSetups(scene,l,kit);advisor.render(scene,l,c);
 $('occupancy').textContent=(s.fill*100).toFixed(1)+'%';$('pixels').textContent=fmt(s.px)+' px';$('recommend').textContent=s.recommend===null?'—':fmt(s.recommend)+' mm';$('blur').textContent=s.blur.toFixed(2)+' px';$('minshutter').textContent=s.min===0?'No limit':'1/'+fmt(Math.max(1,s.min))+' s';$('fov').textContent=s.fov.toFixed(2)+'°';$('diffraction').textContent=s.airyPx.toFixed(2)+' px';$('airyUm').textContent=s.airyUm.toFixed(2)+' µm';
 const out=kit.out;
 $('lensfit').textContent=l?(out?'Out of range':kit.tooWide?'Check aperture':kit.uncertain?'Check zoom':'In range'):'Custom';
@@ -641,6 +679,7 @@ function csvCell(v){let s=String(v??'');if(typeof v==='string'&&/^[\s]*[=+\-@\t\
 $('exportobs').addEventListener('click',()=>{if(!records.length)return;const keys=typeof Atmosphere==='undefined'?[...new Set(records.flatMap(r=>Object.keys(r)))]:Atmosphere.csvKeys(records);const csv=[keys.map(csvCell).join(','),...records.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='skytrace-field-observations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 $('clearobs').addEventListener('click',()=>{if(!confirm('Delete all local observations? Export a backup first.'))return;records=[];persist();render();$('obsstatus').textContent='Records cleared from this session.';});
 for(const [id,b] of Object.entries(cameras))$('camera').add(new Option(b.name,id));
+const advisor=Advisor.init(calculate,Gear,update);
 lensOptions();configureLens(true);update();logMode();render();if(!storageOK)$('obsstatus').textContent='Local storage unavailable. Export observations before leaving.';
 }
 </script>

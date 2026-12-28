@@ -4,6 +4,14 @@
 
 I developed Optics as an independent follow-up to SkyTrace Live, the aircraft identification prototype my team built at SYNCS HACK 2026. Once I know the aircraft type, I can use its dimensions to plan a photograph.
 
+## Tool guide and Shot advisor · v0.7
+
+The [guide](https://zchenrui712-cell.github.io/skytrace-optics/) groups tools by workflow. Use All tools, / or Ctrl / Cmd + K to search. Arrow keys and Enter select a result. Press ? to see or disable single-key shortcuts. Keys 0–8 switch tools without clearing loaded frames. Landscape photographs by Chenrui (Zach) Zhang. The A320 example retains its [source and licence](https://commons.wikimedia.org/wiki/File:Airbus_A320-214,_Airbus_Industrie_JP7617615.jpg).
+
+[Shot advisor](https://zchenrui712-cell.github.io/skytrace-optics/#advisor) shares the optical engine’s scene. It checks one focal length per compatible converter, ranks full-subject framing and motion tolerance ahead of target fill, then favours less magnification for tied errors. The shutter limit is user-supplied. A recommendation still requires exposure and focus checks. See Methods for assumptions.
+
+Run `node --test skytrace-optics/*.cjs` from the repository root. Serve locally and open `skytrace-optics/tests/layout.html` to check phone and tablet layouts. Red outlines indicate horizontal overflow.
+
 ## Try a shot
 
 From the repository root, run `python3 -m http.server 8000` and open [the local planner](http://localhost:8000/skytrace-optics/). The app runs in the browser with no API keys.
