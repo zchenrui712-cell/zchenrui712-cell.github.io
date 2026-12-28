@@ -1,0 +1,32 @@
+#burst { font-variant-numeric:tabular-nums; }
+.br-line { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+.br-line h2,.br-line h3 { margin:0; }
+#burst button { padding:8px 13px; font-size:14px; }
+#burst label { display:flex; align-items:center; gap:10px; color:var(--text); font-size:13px; white-space:nowrap; }
+#burst input { margin:0; accent-color:var(--accent); padding:0; }
+#br-vectors { width:16px; height:16px; }
+.br-grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:16px; }
+#br-status,#br-kind { color:#ffcb8e; overflow-wrap:anywhere; }
+#br-map { display:block; width:100%; height:auto; max-height:440px; object-fit:contain; background:#09101b; margin:15px 0 8px; border-radius:7px; }
+#br-frame { overflow-wrap:anywhere; font-size:16px; }
+#br-select { flex:1; cursor:pointer; }
+#burst details { margin-top:14px; font-size:14px; }
+#burst summary { color:var(--accent); cursor:pointer; }
+#burst details p { max-width:88ch; }
+.br-results h3 { margin:20px 0 10px; font-size:16px; }
+#br-graph { display:flex; gap:3px; min-height:115px; overflow:auto; }
+#br-graph button { background:#0b1521; min-width:24px; flex:1; border:1px solid transparent; display:flex; flex-direction:column; justify-content:end; align-items:center; gap:6px; padding:5px 2px; font-size:12px; color:var(--muted); }
+#br-graph button[aria-pressed=true] { border-color:var(--accent); color:var(--text); }
+#br-graph i { width:65%; max-width:42px; background:#60c9cb; border-radius:3px 3px 0 0; }
+#br-graph button[aria-pressed=true] i { background:#ffbf7a; }
+#br-detail,#br-trend-note { font-size:14px; overflow-wrap:anywhere; }
+.br-trend { margin-top:18px; }
+#br-series { width:auto; max-width:100%; }
+#br-plot svg { max-width:650px; background:#0b1521; }
+#br-plot text { fill:var(--text); font-size:13px; }
+#br-plot circle { fill:var(--accent); stroke:#0b1521; }
+#br-plot path { stroke:#5b788d; fill:none; }
+#br-rows tr[aria-current=true] { color:var(--accent); background:#122332; }
+#br-attachment { color:#ffcb8e; }
+@media(max-width:850px){ .br-grid { grid-template-columns:1fr; } }
+@media(max-width:540px){ #burst button { font-size:13px; padding:8px 10px; } }

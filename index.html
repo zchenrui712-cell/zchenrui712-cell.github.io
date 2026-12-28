@@ -9,12 +9,19 @@
   <link rel="stylesheet" href="assets/style.css?v=awards-contact">
   <link rel="stylesheet" href="assets/portfolio-photos.css?v=maze">
   <script defer src="assets/portfolio-photos.js"></script>
+  <style>
+    .top nav .optics-link { color: var(--green); font-weight: 700; }
+    @media (max-width: 680px) {
+      .top .bar { flex-wrap: wrap; gap: 4px; padding: 12px 0 6px; }
+      .top nav { width: 100%; justify-content: space-between; gap: 5px; flex-wrap: wrap; font-size: .81rem; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top"><div class="wrap bar">
     <a class="brand" href="index.html"><img src="assets/mark.svg" width="35" height="35" alt=""> Zach Zhang</a>
-    <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#awards">Awards</a><a href="https://github.com/zchenrui712-cell">GitHub</a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Projects</a><a class="optics-link" href="skytrace-optics/">SkyTrace Optics</a><a href="#awards">Awards</a><a href="https://github.com/zchenrui712-cell">GitHub</a></nav>
   </div></header>
 
   <main id="main" class="wrap">
@@ -32,7 +39,7 @@
         <a href="assets/photos/zach-at-sunset.webp" data-enlarge>
           <img src="assets/photos/zach-at-sunset.webp" width="1278" height="960" fetchpriority="high" alt="Zach Zhang photographing a landscape at sunset">
         </a>
-        <figcaption><span>In the field at sunset</span><a href="skytrace.html">Photography &amp; SkyTrace Optics ↗</a></figcaption>
+        <figcaption><span>In the field at sunset</span><a href="skytrace-optics/#burst">Try SkyTrace Burst Lab ↗</a></figcaption>
       </figure>
     </section>
     <aside class="academic-strip" aria-label="Academic background">
@@ -57,11 +64,11 @@
       <div class="card-actions"><a href="https://github.com/zchenrui712-cell/elec1601-maze-robot" aria-label="Autonomous Maze Robot on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </article>
 <article class="card skytrace">
-      <a class="card-overview" href="skytrace.html">
+      <a class="card-overview" href="skytrace-optics/">
         <div class="card-art"><img src="assets/skytrace-optics.svg" alt="" width="640" height="360"><span class="card-index">03 / 03</span></div>
-        <div class="card-copy"><p class="eyebrow">Computational photography</p><h3>SkyTrace Optics</h3><p>I extended SkyTrace Live into a tool for planning long-range shots. Try different lenses and shutter speeds before an aircraft comes into view.</p><span class="card-tag">From SkyTrace Live to Optics <span aria-hidden="true">↗</span></span></div>
+        <div class="card-copy"><p class="eyebrow">Computational photography</p><h3>SkyTrace Optics</h3><p>I built on SkyTrace Live to plan aircraft photos and measure how details shift across a burst of images.</p><span class="card-tag">Open SkyTrace Optics <span aria-hidden="true">↗</span></span></div>
       </a>
-      <div class="card-actions"><a class="card-demo" href="skytrace-optics/">Try Optics <span aria-hidden="true">↗</span></a><a href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics" aria-label="SkyTrace Optics on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+      <div class="card-actions"><a class="card-demo" href="skytrace-optics/#burst">Burst Lab <span aria-hidden="true">↗</span></a><a href="skytrace.html">Project story <span aria-hidden="true">↗</span></a><a href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics" aria-label="SkyTrace Optics on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </article></div></section>
     <section id="awards" class="awards" aria-labelledby="awards-title">
       <div class="section-top"><h2 id="awards-title">Awards &amp; distinctions</h2></div>

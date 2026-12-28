@@ -21,25 +21,77 @@ select{max-width:100%}label{min-width:0}
 <link rel="stylesheet" href="atmosphere.css?v=0.3">
 <link rel="stylesheet" href="photo.css?v=0.4">
 <link rel="stylesheet" href="gear.css?v=0.5">
+<link rel="stylesheet" href="burst.css?v=0.6">
 </head>
 <body>
-<header><nav aria-label="Main navigation"><a class="brand" href="#overview">SKYTRACE <b>OPTICS</b></a><a href="#photos">Photo Lab</a><a href="#atmosphere">Atmosphere</a><a href="#engine">Optical engine</a><a href="#equipment">Equipment</a><a href="#field">Field lab</a><a href="#research">Research</a><a href="../">Portfolio ↗</a></nav>
+<header><nav aria-label="Main navigation"><a class="brand" href="#overview">SKYTRACE <b>OPTICS</b></a><a href="#burst">Burst Lab</a><a href="#photos">Photo Lab</a><a href="#atmosphere">Atmosphere</a><a href="#engine">Optical engine</a><a href="#equipment">Equipment</a><a href="#field">Field lab</a><a href="#research">Research</a><a href="../">Portfolio ↗</a></nav>
 </header>
 <main>
 <section class="hero" id="overview">
 <div>
-<div class="eyebrow">Engineering prototype / <span id="release">v0.5</span>
+<div class="eyebrow">Engineering prototype / <span id="release">v0.6</span>
 </div>
 <h1>Predict the shot.<br>Before you take it.</h1>
-<p id="profile-summary">Compare cameras, lenses, crops and teleconverters for the same shot. Plan framing and motion blur, then check real photos in Photo Lab.</p>
+<p id="profile-summary">Plan a long-range shot, compare camera setups and track local movement across a burst of images. Burst Lab runs in the browser and pairs field measurements with temperature readings.</p>
 <p>SkyTrace Optics is my independent follow-up to <a href="../skytrace-live/">SkyTrace Live</a>, our team’s aircraft identification project at SYNCS HACK 2026. <a href="../skytrace.html">Project story ↗</a></p>
-<div class="actions"><a class="btn" href="#equipment">Compare setups ↓</a><a href="#photos">Photo Lab ↓</a><a href="#atmosphere">Heat haze planner ↓</a><a href="#engine">Optical engine ↓</a>
+<div class="actions"><a class="btn" href="#burst">Try Burst Lab ↓</a><a href="#equipment">Compare setups ↓</a><a href="#photos">Photo Lab ↓</a><a href="#atmosphere">Heat haze planner ↓</a><a href="#engine">Optical engine ↓</a>
 </div>
 </div>
 <figure>
     <img src="../assets/skytrace-optics.svg" alt="A side-on aircraft fills about half of the frame width.">
     <figcaption>Example · A350-900 broadside on a Sony α1 II. The span shows projected pixels across the fuselage.</figcaption>
 </figure>
+</section>
+<section id="burst" aria-labelledby="br-title">
+  <div class="eyebrow">Burst Lab / Experimental</div>
+  <div class="br-line">
+    <h2 id="br-title">Track movement across a burst</h2>
+    <div class="br-line">
+      <input id="br-files" type="file" accept="image/jpeg,image/webp,image/png" hidden multiple>
+      <button id="br-open" class="primary">Choose burst</button>
+      <button id="br-demo">Synthetic example</button>
+      <button id="br-clear">Clear</button>
+    </div>
+  </div>
+  <p class="section-intro">Use 3–24 matching JPEG, PNG or WebP frames of a fixed target. Files stay on this device and are sorted by filename, with numbers in sequence. Keep the camera still and use the same focus and processing.</p>
+  <p id="br-status" role="status"></p>
+  <div id="br-result" hidden>
+    <div class="br-grid">
+      <div class="panel">
+        <div class="br-line"><h3 id="br-frame"></h3><label><input type="checkbox" id="br-vectors" checked> Residual vectors</label></div>
+        <canvas id="br-map" role="img" aria-label="Selected frame with local displacement arrows"></canvas>
+        <div class="br-line note"><span>Arrows magnified 8× · grey crosses excluded</span><span id="br-size"></span></div>
+        <label>Inspect frame<input type="range" id="br-select" min="1" step="1" value="1"></label>
+      </div>
+      <div class="panel br-results">
+        <div class="eyebrow" id="br-kind"></div>
+        <div class="metrics">
+          <div class="metric"><span>Median residual</span><strong id="br-median"></strong></div>
+          <div class="metric"><span>Usable comparisons</span><strong id="br-usable"></strong></div>
+        </div>
+        <h3>Residual motion by frame</h3>
+        <div id="br-graph" aria-label="Select a frame by residual displacement"></div>
+        <p class="note">Height shows residual RMS in working pixels. The first frame is the reference. A dash means too few reliable matches.</p>
+        <p id="br-detail" aria-live="polite"></p>
+        <div class="actions"><button id="br-log" class="primary">Send summary to Field Lab ↓</button><button id="br-export">Export frames CSV</button></div>
+      </div>
+    </div>
+    <details><summary>Inspect frame measurements</summary><div class="table-scroll">
+      <table><thead><tr><th>Frame</th><th>Matched</th><th>Shift X (px)</th><th>Shift Y (px)</th><th>Residual RMS (px)</th><th>Laplacian variance</th></tr></thead>
+      <tbody id="br-rows"></tbody></table>
+    </div></details>
+  </div>
+  <details><summary>Method, limits and temperature comparisons</summary>
+    <p>We analyse copies up to 960 px on the long edge. Each frame is compared with the first at 24 fixed locations. A 20 × 20 px patch is matched by zero-mean normalised cross-correlation within ±8 px. Low contrast, ambiguous peaks, weak matches and search boundaries are rejected. At least six matches are required. Peak interpolation is approximate.</p>
+    <p>Subtract the median horizontal and vertical shift, then compute the root mean square of the remaining vector lengths. The burst statistic is the median over matched frames, excluding the reference. Full-frame Laplacian variance is measured at the working size. Keep exposure, focus, zoom and processing constant. Rejects can bias results towards steadier frames.</p>
+    <p>Rotation, parallax, moving objects and changes in focus can affect the result. This is an image-motion diagnostic. It cannot identify atmospheric turbulence or measure Cₙ². See <a href="https://doi.org/10.1016/j.patrec.2016.12.020">Gilles &amp; Ferrante, Open Turbulent Image Set</a> for background.</p>
+    <p>Save at least three matched bursts in <a href="#field">Field Lab</a> with distinct sequence IDs, the same site and setup label, and observed air and surface temperatures. The comparison below uses one point per saved burst. Photos and individual frame results stay in memory until cleared or replaced. Export the CSV to keep them.</p>
+  </details>
+  <div class="panel br-trend">
+    <div class="br-line"><h3>Temperature gap and image quality</h3><label>Compare<select id="br-metric"><option value="burst_residual_px">Residual motion</option><option value="burst_laplacian">Image detail</option></select></label><select aria-label="Field series" id="br-series" hidden></select></div>
+    <p id="br-trend-note"></p><div id="br-plot"></div>
+    <a class="small-link" href="#field">Review field observations ↓</a>
+  </div>
 </section>
 <section id="photos" aria-labelledby="photo-title">
   <div class="eyebrow">Photo lab · On this device</div>
@@ -262,7 +314,7 @@ select{max-width:100%}label{min-width:0}
 <div class="eyebrow">04 / Field observations
 </div>
 <h2>Field lab</h2>
-<p class="section-intro">Log one frame per row. Use the same sequence ID for a burst and a new ID when the light, time or setup changes. Leave unknown readings blank.</p>
+<p class="section-intro">Log one frame or one burst summary per row. Use the same sequence ID for a burst and a new ID when the light, time or setup changes. Leave unknown readings blank.</p>
 <div class="panel">
 <div class="fields">
 <div class="full">
@@ -277,12 +329,13 @@ select{max-width:100%}label{min-width:0}
 </ol>
 </details>
 </div>
-<label>Record type<select id="obs-kind"><option value="model">Optical model + observations</option><option value="fixed">Fixed target · observations only</option><option value="other">Moving target · observations only</option></select></label>
+<label>Record type<select id="obs-kind"><option value="model">Optical model + observations</option><option value="fixed">Fixed target · observations only</option><option value="other">Moving target · observations only</option><option id="burst-option" value="burst" disabled>Burst summary · fixed target</option></select></label>
 <label>Sequence ID<input type="text" id="seq-id" maxlength="70" placeholder="SYD01-AM-01"></label>
 <label>Site and target<input type="text" id="site-id" maxlength="100" placeholder="North path · brick tower"></label>
 <label>Frame ID<input type="text" id="frame-id" maxlength="80" placeholder="001"></label>
 <div class="full">
 <p class="note" id="obs-kind-note"></p>
+<p class="note" id="br-attachment" hidden></p>
 <div id="ph-field">
 <label for="ph-choice">Photo Lab frame</label>
 <select id="ph-choice" hidden><option value="A">Frame A</option><option value="B">Frame B</option></select>
@@ -329,10 +382,10 @@ select{max-width:100%}label{min-width:0}
 <div class="actions"><button class="primary" id="saveobs">Save observation</button><button id="exportobs">Export CSV</button><button id="clearobs">Clear records</button>
 </div>
 <p class="note" id="obsstatus" role="status"></p>
-<div class="table-scroll"><table><thead><tr><th>Date / time</th><th>Sequence</th><th>Frame</th><th>Camera</th><th>Focal</th><th>Distance</th><th>Estimate</th><th>Observed haze</th><th>Sharpness</th><th>Photo / variance</th><th>Notes</th></tr></thead><tbody id="obsrows"></tbody></table>
+<div class="table-scroll"><table><thead><tr><th>Date / time</th><th>Sequence</th><th>Frame</th><th>Camera</th><th>Focal</th><th>Distance</th><th>Estimate</th><th>Observed haze</th><th>Sharpness</th><th>Photo / variance</th><th>Burst RMS (px)</th><th>Notes</th></tr></thead><tbody id="obsrows"></tbody></table>
 </div>
 </div>
-<p class="note">No image files are uploaded. Photo metadata and crop scores are saved only when selected. Subjective sharpness and haze ratings are observations, not calibrated optical measurements. Export CSV for backup; browser storage can be cleared by the device.</p>
+<p class="note">No image files are uploaded. Burst summaries contain measurements and image dimensions only, alongside your field entries. Photo metadata and crop scores are saved only when selected. Subjective sharpness and haze ratings are observations, not calibrated optical measurements. Export CSV for backup; browser storage can be cleared by the device.</p>
 </section>
 <section id="research">
 <div class="eyebrow">05 / Methodology
@@ -350,7 +403,8 @@ select{max-width:100%}label{min-width:0}
 </footer>
 </main>
 <script src="gear.js?v=0.5"></script>
-<script defer src="photo.js?v=0.5"></script>
+<script defer src="photo.js?v=0.6"></script>
+<script defer src="burst.js?v=0.6"></script>
 <script src="atmosphere.js?v=0.3"></script>
 <script>'use strict';
 const cameras=(typeof Gear==='undefined'?require('./gear.js'):Gear).bodies;
@@ -506,7 +560,9 @@ $('aircraft').addEventListener('change',()=>{if($('aircraft').value!=='custom')$
 const weatherSnapshot = typeof Atmosphere==='undefined' ? () => ({}) : Atmosphere.init();
 const storageKey='skytrace.optics.field.v02';let records=[],storageOK=true;try{const old=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(old))records=old;}catch(e){storageOK=false;}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(records));storageOK=true;}catch(e){storageOK=false;}}
+window.refreshBurstRecords=()=>window.updateBurstSeries?.(records);
 function render(){
+  window.refreshBurstRecords();
   const body=$('obsrows');
   body.replaceChildren();
   for (const r of records) {
@@ -516,7 +572,7 @@ function render(){
     const values=[[r.date,r.local_time].filter(Boolean).join(' '),r.sequence_id,r.frame_id,
       r.photo_camera||r.camera,focal?focal+' mm':null,range?range+' m':null,
       r.heat_screen,r.haze,r.sharpness,
-      r.photo_slot?r.photo_slot+' · '+Number(r.laplacian_variance).toFixed(2):null,r.notes];
+      r.photo_slot?r.photo_slot+' · '+Number(r.laplacian_variance).toFixed(2):null,Number.isFinite(r.burst_residual_px)?r.burst_residual_px.toFixed(2):null,r.notes];
     values.forEach((v,i)=>{
       const cell=tr.insertCell();
       cell.textContent=v||'—';
@@ -525,11 +581,21 @@ function render(){
   }
   if(!records.length){
     const cell=body.insertRow().insertCell();
-    cell.colSpan=11;cell.textContent='No observations yet.';
+    cell.colSpan=12;cell.textContent='No observations yet.';
   }
   $('exportobs').disabled=$('clearobs').disabled=!records.length;
 }
 function logMode(){
+  const burst=$('obs-kind').value==='burst';
+  $('br-attachment').hidden=!burst;
+  $('ph-field').hidden=burst;
+  $('frame-id').disabled=burst;
+  if(burst) {
+    $('ph-attach').checked=false;
+    $('saveobs').disabled=false;
+    $('obs-kind-note').textContent='Saving one fixed-target burst. Enter a site and setup label (including lens and zoom) and a sequence ID. Individual frames are in the Burst Lab CSV.';
+    return;
+  }
   const model=$('obs-kind').value==='model';
   $('saveobs').disabled=model && !snapshot;
   $('obs-kind-note').textContent=model?
@@ -546,11 +612,16 @@ $('saveobs').addEventListener('click',()=>{
     $('obsstatus').textContent='Check the date, time and measurement ranges.';return;
   }
   const read=id=>$(id).value===''?'':num(id);
+  const burst=$('obs-kind').value==='burst';
+  const metrics=burst?window.burstSnapshot?.():null;
+  if(burst&&(!metrics||!$('seq-id').value.trim()||!$('site-id').value.trim())) {
+    $('obsstatus').textContent='Send a burst and enter a site and sequence ID.';return;
+  }
   const weather=weatherSnapshot();
   const r={
     date:$('obsdate').value,local_time:$('obs-time').value,record_type:$('obs-kind').value,
-    sequence_id:$('seq-id').value.trim(),frame_id:$('frame-id').value.trim(),site_target:$('site-id').value.trim(),
-    ...(model?snapshot:{}),...weather,screen_distance_m:weather.heat_screen?read('range-m'):'',...(window.photoSnapshot?.()||{}),
+    sequence_id:$('seq-id').value.trim(),frame_id:burst?'BURST':$('frame-id').value.trim(),site_target:$('site-id').value.trim(),
+    ...(model?snapshot:{}),...weather,screen_distance_m:weather.heat_screen?read('range-m'):'',...(metrics||window.photoSnapshot?.()||{}),
     observed_distance_m:read('obs-range'),distance_source:$('range-source').value,
     observed_camera_height_m:read('obs-height'),observed_target_height_m:read('obs-target-height'),
     weather_source:$('obs-source').value,observed_surface_c:read('obs-ground'),relative_humidity_pct:read('obs-rh'),
@@ -561,6 +632,7 @@ $('saveobs').addEventListener('click',()=>{
     $('obsstatus').textContent='This date, sequence and frame ID already exist. Use a different frame ID.';return;
   }
   records.push(r);persist();render();
+  if(burst)window.detachBurst();
   $('ph-attach').checked=false;
   $('frame-id').value='';$('sharp').selectedIndex=0;
   $('obsstatus').textContent=storageOK?'Observation saved on this device.':'Observation held in memory only. Export CSV before leaving.';

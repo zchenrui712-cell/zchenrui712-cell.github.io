@@ -21,10 +21,11 @@
           <div>
             <p class="eyebrow">03 / Computational photography</p>
             <h1>SkyTrace Optics</h1>
-            <p class="lead">Will the whole aircraft fit at 400 mm? Can I freeze its motion at 1/2000 s? I built Optics to explore those questions before a plane comes into view.</p>
+            <p class="lead">Will the whole aircraft fit at 400 mm? Can I freeze its motion at 1/2000 s? I built Optics to plan these shots and study how a distant scene changes between frames.</p>
             <div class="meta"><span>Independent prototype</span><span>Successor to SkyTrace Live</span></div>
             <div class="intro-links">
-              <a class="button primary" href="skytrace-optics/">Try Optics ↗</a>
+              <a class="button primary" href="skytrace-optics/">Open SkyTrace Optics ↗</a>
+              <a class="button secondary" href="skytrace-optics/#burst">Run Burst Lab ↗</a>
               <a class="button secondary" href="#live">Original SkyTrace Live ↓</a>
             </div>
           </div>
@@ -45,7 +46,7 @@
           <div><h2>How much detail fits in the frame?</h2>
             <p>A 66.8 m Airbus A350-900 passing broadside at 1,500 m spans about <strong>4,287 pixels</strong> on a Sony α1 II with a 400 mm lens. That is just under half the frame width. Filling 80% would take about 645 mm from the same position.</p>
             <p style="margin-top:1em">At a transverse speed of 250 km/h and 1/2000 s, the model predicts 2.23 pixels of motion blur with a stationary camera. Try tracking the plane to see how the estimate changes. The engine also checks lens range and estimates diffraction separately. Pixel coverage alone cannot tell us how sharp the image will be.</p>
-            <div class="intro-links"><a class="button secondary" href="skytrace-optics/#engine">Run this example ↗</a><a class="button secondary" href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics">Optics source ↗</a></div>
+            <div class="intro-links"><a class="button secondary" href="skytrace-optics/#engine">Run this example ↗</a><a class="button secondary" href="skytrace-optics/#equipment">Compare lenses &amp; crops ↗</a><a class="button secondary" href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics">Optics source ↗</a></div>
           </div>
         </section>
         <section class="detail-section">
@@ -55,8 +56,15 @@
             <p style="margin-top:1em">In the <a href="skytrace-optics/#atmosphere">heat haze planner</a>, I combine hourly weather forecasts with an estimate of how far the line of sight travels close to the ground. I can compare times and camera heights, then record how much shimmer I actually see. The thresholds are experimental. Testing them against matched photo sequences is my next step.</p>
           </div>
         </section>
+        <section class="detail-section" id="burst">
+          <p class="eyebrow">04 / Image registration</p>
+          <div><h2>Does every part of the image move together?</h2>
+            <p>In <a href="skytrace-optics/#burst">Burst Lab</a>, I track small patches of a fixed scene against the first exposure. Subtracting their common shift helps reveal local movement. A moving branch, a change in focus or camera rotation can also affect the result. I use a synthetic target to test the calculation before comparing field sequences.</p>
+            <div class="intro-links"><a class="button primary" href="skytrace-optics/#burst">Explore the displacement map ↗</a></div>
+          </div>
+        </section>
         <section class="detail-section" id="live">
-          <p class="eyebrow">04 / Team prototype</p>
+          <p class="eyebrow">05 / Team prototype</p>
           <div><h2>SkyTrace Live</h2>
             <p>The original server app uses device position and camera direction to rank nearby flights from ADS-B data. Its photo mode compares image fingerprints with a reference catalogue. The demo below uses one Airbus reference and can leave unfamiliar photos unidentified.</p>
             <h3 class="research-code-heading" id="demo">Try the original demo</h3>
@@ -73,7 +81,7 @@
         <input type="file" id="aircraft-photo" accept="image/*"></p>
         <p class="demo-status" id="demo-result" role="status">Choose a demo to see the result.</p>
         <script type="module" src="assets/skytrace-demo.js"></script></div></section>
-        <section class="detail-section"><p class="eyebrow">05 / Live archive</p><div><h2>Original demo and source</h2><p>The GitHub repository contains the team prototype and third-party asset notices.</p><div class="intro-links"><a class="button primary" href="skytrace-live/">Open SkyTrace Live <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/zchenrui712-cell/skytrace-live" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a></div></div></section>
+        <section class="detail-section"><p class="eyebrow">06 / Live archive</p><div><h2>Original demo and source</h2><p>The GitHub repository contains the team prototype and third-party asset notices.</p><div class="intro-links"><a class="button primary" href="skytrace-live/">Open SkyTrace Live <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/zchenrui712-cell/skytrace-live" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a></div></div></section>
         <a class="next" href="nwn.html"><div><span class="eyebrow">Next project</span><strong>Neuromorphic Nanowire Networks</strong></div><span class="arrow" aria-hidden="true">↗</span></a>
       </main>
   <footer class="foot"><div class="wrap bar"><span>Zach Zhang <span class="quiet">/</span> Engineering portfolio</span><span class="foot-status">December 2026</span></div></footer>

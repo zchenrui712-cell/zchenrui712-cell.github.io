@@ -168,6 +168,11 @@ if (typeof document !== 'undefined') {
     q('.ph-replace').onclick=()=>choose(i);
     q('.ph-apply').onclick=()=>apply(panel);
     q('.ph-save').onclick=()=>{
+      const mode=byId('obs-kind');
+      if(mode.value==='burst') {
+        mode.value='fixed';
+        mode.dispatchEvent(new Event('change'));
+      }
       target.value=slot;
       attachment.checked=true;
       fieldSummary();

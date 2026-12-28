@@ -12,6 +12,14 @@ With the default A350-900, 400 mm lens and 1,500 m distance, the fuselage spans 
 
 Field Lab saves the model inputs and observations in browser storage. Export a CSV before clearing site data. No images are uploaded. The v0.2 storage key is unchanged and old records export with blank cells for new fields.
 
+## Burst Lab · v0.6
+
+[Run the synthetic chart](https://zchenrui712-cell.github.io/skytrace-optics/#burst) or choose 3–24 matching JPEG, PNG or WebP files (64 MiB each at most). Sort order is numeric by filename. Images are decoded sequentially, downscaled to at most 960 pixels on the long edge and kept in memory as working frames. The shorter working side must be at least 240 px. The reference is the first frame. Fixed subjects, a stable camera and matching exports matter.
+
+For each of 24 positions, the algorithm matches a 20 × 20 patch by zero-mean normalised cross-correlation within ±8 working pixels. It excludes weak texture (SD below 8), peaks below 0.75, boundary matches and competitors within 0.04 more than two pixels from the peak. A parabolic fit approximates fractional displacements. The common shift is the component-wise median. Each frame needs six matches for an RMS residual. The burst median excludes the reference and unusable frames. Separate whole-frame Laplacian variance includes the reference.
+
+Frame export includes the method, resolution and measurements in input order. A real burst with at least two usable comparisons can be saved as one Field Lab record. Use consistent site and setup labels, dimensions, distance and surface for repeated bursts. Enter observed temperatures only. The chart compares surface minus air temperature with motion or detail and shows descriptive Pearson correlation for three or more nonconstant pairs. TEST and PLAN IDs are ignored. No inference about atmospheric strength follows from this correlation. The synthetic example is excluded from field logging.
+
 ## Equipment comparison · v0.5
 
 [Compare setups](https://zchenrui712-cell.github.io/skytrace-optics/#equipment) for the same subject, shutter, tracking and distance. Search the 12 lens profiles by name or code. **Use lens** selects its longest focal length and widest aperture at that end, with no converter. Adjust the bare lens inputs in the engine. **Compare on** switches cameras. Source links in the interface point to the manufacturer specifications for each camera and lens. The generic APS-C preset is illustrative.
