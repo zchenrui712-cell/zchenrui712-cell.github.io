@@ -19,19 +19,20 @@ select{max-width:100%}label{min-width:0}
 @media(max-width:460px){.fields .full{grid-column:1/-1}.panel{padding:12px}.fields{gap:9px}.hero{padding-top:8px;margin-bottom:16px}nav{column-gap:15px;row-gap:7px}}
 </style>
 <link rel="stylesheet" href="atmosphere.css?v=0.3">
+<link rel="stylesheet" href="photo.css?v=0.4">
 </head>
 <body>
-<header><nav aria-label="Main navigation"><a class="brand" href="#overview">SKYTRACE <b>OPTICS</b></a><a href="#atmosphere">Atmosphere</a><a href="#engine">Optical engine</a><a href="#equipment">Equipment</a><a href="#field">Field lab</a><a href="#research">Research</a><a href="../">Portfolio ↗</a></nav>
+<header><nav aria-label="Main navigation"><a class="brand" href="#overview">SKYTRACE <b>OPTICS</b></a><a href="#photos">Photo Lab</a><a href="#atmosphere">Atmosphere</a><a href="#engine">Optical engine</a><a href="#equipment">Equipment</a><a href="#field">Field lab</a><a href="#research">Research</a><a href="../">Portfolio ↗</a></nav>
 </header>
 <main>
 <section class="hero" id="overview">
 <div>
-<div class="eyebrow">Engineering prototype / <span id="release">v0.3</span>
+<div class="eyebrow">Engineering prototype / <span id="release">v0.4</span>
 </div>
 <h1>Predict the shot.<br>Before you take it.</h1>
-<p id="profile-summary">Compare 24 hours of weather for heat haze risk, plan framing and motion blur, and test the estimates against your own field observations.</p>
+<p id="profile-summary">Compare detail in two photos, read EXIF settings locally and log measurements alongside heat haze estimates, framing and motion blur.</p>
 <p>SkyTrace Optics is my independent follow-up to <a href="../skytrace-live/">SkyTrace Live</a>, our team’s aircraft identification project at SYNCS HACK 2026. <a href="../skytrace.html">Project story ↗</a></p>
-<div class="actions"><a class="btn" href="#atmosphere">Plan around heat haze ↓</a><a href="#engine">Open optical engine ↓</a>
+<div class="actions"><a class="btn" href="#photos">Open Photo Lab ↓</a><a href="#atmosphere">Heat haze planner ↓</a><a href="#engine">Optical engine ↓</a>
 </div>
 </div>
 <figure>
@@ -39,6 +40,59 @@ select{max-width:100%}label{min-width:0}
     <figcaption>Example · A350-900 broadside on a Sony α1 II. The span shows projected pixels across the fuselage.</figcaption>
 </figure>
 </section>
+<section id="photos" aria-labelledby="photo-title">
+  <div class="eyebrow">Photo lab · On this device</div>
+  <div class="ph-head">
+    <h2 id="photo-title">Compare two frames</h2>
+    <div class="ph-actions">
+      <button type="button" class="primary" id="ph-open">Choose photos</button>
+      <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden id="ph-files">
+      <button type="button" id="ph-demo">Try A320 example</button>
+      <button type="button" id="ph-clear">Clear</button>
+    </div>
+  </div>
+  <p class="ph-intro">Drop one or two JPEG, PNG or WebP files here. Tap the same detail in each frame to inspect it. Photos stay in your browser.</p>
+  <div id="ph-status" role="status"></div>
+  <div class="ph-tools">
+    <label>Crop size
+      <select id="ph-size"><option value="96">96 px</option><option selected value="192">192 px</option><option value="320">320 px</option></select>
+    </label>
+    <label><input id="ph-lock" type="checkbox" checked> Link positions</label>
+    <button id="ph-center" type="button">Recenter</button>
+  </div>
+  <div id="ph-slots"></div>
+  <p id="ph-delta" aria-live="polite"></p>
+  <p class="ph-credit" id="ph-credit" hidden>Example only · Airbus A320-214 by Pedro Aragão. B is a simulated blur of A. <a href="https://commons.wikimedia.org/wiki/File:Airbus_A320-214,_Airbus_Industrie_JP7617615.jpg">Original</a> and adaptation under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+  <details>
+    <summary>How to interpret the numbers</summary>
+    <p>Use frames from the same burst with matching framing, export size and processing. If the subject moves, turn off Link positions and line up the crops manually. Use the arrow keys on a preview to fine-tune the centre.</p>
+    <p>Images are oriented by the browser and reduced to at most 2,048 px on the long edge. Crop coordinates and scores refer to that working copy. We take the variance of a four-neighbour Laplacian of luminance in the selected square, excluding its outermost pixels. Contrast is the standard deviation of luminance. Both use an 8-bit display scale.</p>
+    <p>A higher variance indicates more high-frequency detail. Sensor noise, compression and sharpening can also raise it. The difference is relative to A. It cannot establish the cause of blur, optical resolution or a percentage of sharpness. Comparisons are suppressed for mismatched dimensions, contrast below 5 or variance below 0.01.</p>
+    <p>EXIF may be missing after sharing or export. Use a JPEG export with metadata for RAW or HEIC files. The reader looks for standard EXIF in the first 16 MiB. Only the selected frame’s measurements and listed capture settings can be saved in Field Lab. GPS, filenames and image data are excluded. No flight lookup runs on photos.</p>
+  </details>
+  <template id="ph-card">
+    <article class="panel ph-card">
+      <div class="ph-row"><h3></h3><button class="ph-replace" type="button"></button></div>
+      <div class="ph-blank">Drop a photo here</div>
+      <div class="ph-result" hidden>
+        <div class="ph-frame" tabindex="0" role="group">
+          <canvas class="ph-preview"></canvas><span class="ph-marker"></span>
+        </div>
+        <div class="ph-summary">
+          <canvas class="ph-loupe" aria-label="Selected crop"></canvas>
+          <div><span class="ph-label">Laplacian variance</span>
+          <strong class="ph-score"></strong>
+          <span class="ph-contrast"></span><span class="ph-pixels"></span></div>
+        </div>
+        <p class="ph-camera"></p>
+        <div class="ph-exif"></div>
+        <div class="ph-actions"><button type="button" class="ph-apply">Use settings in engine</button><button type="button" class="ph-save">Send to Field Lab ↓</button></div>
+        <p class="ph-message" role="status"></p>
+      </div>
+    </article>
+  </template>
+</section>
+
 <section id="atmosphere">
   <div class="eyebrow">01 / Atmosphere · Experimental</div>
   <div class="wx-heading">
@@ -129,7 +183,7 @@ select{max-width:100%}label{min-width:0}
 <h2>Optical engine</h2>
 <div class="grid">
 <div class="panel">
-<h3>Scene & equipment</h3>
+<h3>Scene &amp; equipment</h3><p id="ph-applied" class="note" role="status"></p>
 <div class="fields">
 <label class="full">Camera<select id="camera">
 <option value="sony">Sony α1 II · full frame</option>
@@ -144,13 +198,13 @@ select{max-width:100%}label{min-width:0}
 <option value="custom">Custom subject</option></select></label>
 <label>Subject length (m)<input id="length" type="number" min="0.1" max="1000" step="0.1" value="66.8"></label>
 <label>Slant distance (m)<input id="distance" type="number" min="1" max="1000000" step="1" value="1500"></label>
-<label>Focal length (mm)<input id="focal" type="number" min="1" max="3000" step="1" value="400"></label>
+<label>Focal length (mm)<input id="focal" type="number" min="1" max="3000" step="any" value="400"></label>
 <label>Side-view angle (°)<input id="angle" type="number" min="0" max="90" step="1" value="90"></label>
 <label>Transverse speed (km/h)<input id="speed" type="number" min="0" max="5000" step="1" value="250"></label>
-<label>Shutter (1/N s)<input id="shutter" type="number" min="1" max="100000" step="1" value="2000"></label>
+<label>Shutter (1/N s)<input id="shutter" type="number" min="1" max="100000" step="any" value="2000"></label>
 <label>Target frame fill (%)<input id="fill" type="number" min="1" max="100" step="1" value="80"></label>
 <label>Tracking compensation (%)<input id="tracking" type="number" min="0" max="100" step="1" value="0"></label>
-<label>Aperture (f-number)<input id="aperture" type="number" min="0.7" max="64" step="0.1" value="5.6"></label>
+<label>Aperture (f-number)<input id="aperture" type="number" min="0.7" max="64" step="any" value="5.6"></label>
 <label>Blur tolerance (px)<input id="tolerance" type="number" min="0.1" max="100" step="0.1" value="2"></label>
 </div>
 <p class="note">Angle: 90° = broadside, 0° = end-on. Speed means the component across the line of sight, not total airspeed. Tracking compensation is an assumed fraction of transverse motion removed by panning, not a measured autofocus or stabilisation rating.</p>
@@ -204,15 +258,47 @@ select{max-width:100%}label{min-width:0}
 <div class="eyebrow">04 / Field observations
 </div>
 <h2>Field lab</h2>
-<p class="section-intro">Capture a snapshot of the optical model and record your observed conditions. Compare the experimental heat haze estimate with what you saw. Enter actual conditions below. Forecast values are kept in separate columns. Records stay in this browser until exported.</p>
+<p class="section-intro">Log one frame per row. Use the same sequence ID for a burst and a new ID when the light, time or setup changes. Leave unknown readings blank.</p>
 <div class="panel">
 <div class="fields">
 <div class="full">
+<details class="field-guide">
+<summary>How to collect a comparison set</summary>
+<p><a lang="zh-Hans" href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/blob/main/skytrace-optics/FIELD-GUIDE.zh.md" target="_blank" rel="noopener noreferrer">分阶段实拍与验证清单 ↗</a></p>
+<ol>
+<li>Start with a distant fixed sign, brickwork or roofline. Keep the viewpoint, target, focal length, aperture and focus consistent. Use a steady support.</li>
+<li>Take 10 frames per burst and repeat at different times. Keep all frames, including soft ones. Label the same detail in each image, with matching export settings.</li>
+<li>Look across the sequence for rippling edges. Record visible shimmer separately from overall softness. Note focus changes, shake, heat sources or anything crossing the line of sight.</li>
+<li>Record temperatures and wind with their source. Forecasts belong in the optional atmosphere attachment. Export the CSV and keep it beside your originals.</li>
+</ol>
+</details>
+</div>
+<label>Record type<select id="obs-kind"><option value="model">Optical model + observations</option><option value="fixed">Fixed target · observations only</option><option value="other">Moving target · observations only</option></select></label>
+<label>Sequence ID<input type="text" id="seq-id" maxlength="70" placeholder="SYD01-AM-01"></label>
+<label>Site and target<input type="text" id="site-id" maxlength="100" placeholder="North path · brick tower"></label>
+<label>Frame ID<input type="text" id="frame-id" maxlength="80" placeholder="001"></label>
+<div class="full">
+<p class="note" id="obs-kind-note"></p>
+<div id="ph-field">
+<label for="ph-choice">Photo Lab frame</label>
+<select id="ph-choice" hidden><option value="A">Frame A</option><option value="B">Frame B</option></select>
+<label><input type="checkbox" id="ph-attach" disabled>Include photo measurements and EXIF settings</label>
+<p id="ph-field-info" role="status"></p>
+<a href="#photos">Inspect photos ↑</a> <button type="button" id="use-date" hidden>Copy capture date and time</button>
+</div>
 <p id="lab-weather" class="note" role="status"></p>
 <label id="attach-row"><input id="attach" type="checkbox" disabled>Include the selected atmosphere estimate in this record</label>
 <a class="small-link" href="#atmosphere">Change conditions ↑</a>
 </div>
 <label>Observation date<input id="obsdate" type="date"></label>
+<label>Local time at site<input type="time" id="obs-time" step="1"></label>
+<label>Observed distance (m)<input type="number" id="obs-range" min="0.1" max="1000000" step="any" placeholder="Measured or estimated"></label>
+<label>Distance source<select id="range-source"><option>Unknown</option><option>Map estimate</option><option>Measured</option><option>Other estimate</option></select></label>
+<label>Camera height above ground (m)<input type="number" id="obs-height" min="0" step="any"></label>
+<label>Target height above ground (m)<input type="number" id="obs-target-height" min="0" step="any"></label>
+<label>Weather readings from<select id="obs-source"><option>Unknown</option><option>On-site instruments</option><option>Nearby weather station</option><option>Mixed · see notes</option></select></label>
+<label>Relative humidity (%)<input type="number" id="obs-rh" min="0" max="100" step="any"></label>
+<label>Surface temperature (°C)<input type="number" id="obs-ground" min="-100" max="110" step="any"></label>
 <label>Air temperature (°C, optional)<input id="temp" type="number" min="-80" max="65" step="0.1" placeholder="e.g. 24"></label>
 <label>Wind (km/h, optional)<input id="wind" type="number" min="0" max="300" step="0.1" placeholder="e.g. 12"></label>
 <label>Surface<select id="surface">
@@ -239,10 +325,10 @@ select{max-width:100%}label{min-width:0}
 <div class="actions"><button class="primary" id="saveobs">Save observation</button><button id="exportobs">Export CSV</button><button id="clearobs">Clear records</button>
 </div>
 <p class="note" id="obsstatus" role="status"></p>
-<div class="table-scroll"><table><thead><tr><th>Date</th><th>Camera</th><th>Focal</th><th>Distance</th><th>Estimate</th><th>Observed haze</th><th>Sharpness</th><th>Notes</th></tr></thead><tbody id="obsrows"></tbody></table>
+<div class="table-scroll"><table><thead><tr><th>Date / time</th><th>Sequence</th><th>Frame</th><th>Camera</th><th>Focal</th><th>Distance</th><th>Estimate</th><th>Observed haze</th><th>Sharpness</th><th>Photo / variance</th><th>Notes</th></tr></thead><tbody id="obsrows"></tbody></table>
 </div>
 </div>
-<p class="note">No image files are uploaded. Subjective sharpness and haze ratings are observations, not calibrated optical measurements. Export CSV for backup; browser storage can be cleared by the device.</p>
+<p class="note">No image files are uploaded. Photo metadata and crop scores are saved only when selected. Subjective sharpness and haze ratings are observations, not calibrated optical measurements. Export CSV for backup; browser storage can be cleared by the device.</p>
 </section>
 <section id="research">
 <div class="eyebrow">05 / Methodology
@@ -259,6 +345,7 @@ select{max-width:100%}label{min-width:0}
 <footer>SkyTrace Optics · Independent prototype by Chenrui Zhang · <a href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics">Source on GitHub</a><br>Not a flight navigation or aviation safety tool. Forecasts are requested on demand. No live aircraft data or photo uploads. Field records are stored locally when browser storage is available.
 </footer>
 </main>
+<script defer src="photo.js?v=0.4"></script>
 <script src="atmosphere.js?v=0.3"></script>
 <script>'use strict';
 const cameras={sony:{w:35.9,h:24,p:8640,ph:5760},hassy:{w:43.8,h:32.9,p:11656,ph:8742},apsc:{w:23.5,h:15.6,p:6000,ph:4000}};
@@ -273,7 +360,7 @@ const $=id=>document.getElementById(id),num=id=>Number($(id).value),fmt=n=>Math.
 const inputs=['length','distance','focal','angle','speed','shutter','fill','tolerance','tracking','aperture'];
 const outputs=['occupancy','pixels','recommend','blur','minshutter','fov','diffraction','airyUm','lensfit','lensnote'];let snapshot=null;
 function lensOptions(reset=false){const ls=$('lens');ls.replaceChildren();lenses[$('camera').value].forEach((l,i)=>ls.add(new Option(l[0],String(i))));ls.add(new Option('Custom / no range check','custom'));if(reset && ls.value!=='custom')$('focal').value=lenses[$('camera').value][0][2];}
-function update(){const c=cameras[$('camera').value],valid=inputs.every(id=>$(id).value!==''&&$(id).validity.valid);snapshot=null;if(!valid){outputs.forEach(id=>$(id).textContent='—');$('plane').setAttribute('visibility','hidden');$('status').className='status warn';$('status').textContent='Enter valid values in all fields.';$('saveobs').disabled=true;return;}
+function update(){const c=cameras[$('camera').value],valid=inputs.every(id=>$(id).value!==''&&$(id).validity.valid);snapshot=null;if(!valid){outputs.forEach(id=>$(id).textContent='—');$('plane').setAttribute('visibility','hidden');$('status').className='status warn';$('status').textContent='Enter valid values in all fields.';$('saveobs').disabled=$('obs-kind').value==='model';return;}
 const a={...c,L:num('length'),d:num('distance'),f:num('focal'),angle:num('angle'),v:num('speed'),N:num('shutter'),r:num('fill')/100,tol:num('tolerance'),tracking:num('tracking'),aperture:num('aperture')},s=calculate(a),l=lenses[$('camera').value][Number($('lens').value)];
 $('occupancy').textContent=(s.fill*100).toFixed(1)+'%';$('pixels').textContent=fmt(s.px)+' px';$('recommend').textContent=s.recommend===null?'—':fmt(s.recommend)+' mm';$('blur').textContent=s.blur.toFixed(2)+' px';$('minshutter').textContent=s.min===0?'No limit':'1/'+fmt(Math.max(1,s.min))+' s';$('fov').textContent=s.fov.toFixed(2)+'°';$('diffraction').textContent=s.airyPx.toFixed(2)+' px';$('airyUm').textContent=s.airyUm.toFixed(2)+' µm';
 const out=l&&(a.f<l[1]||a.f>l[2]);$('lensfit').textContent=l?(out?'Out of range':'In range'):'Custom';$('lensnote').textContent=l?(l[1]===l[2]?l[1]+' mm':l[1]+'–'+l[2]+' mm')+(s.recommend!==null&&(s.recommend<l[1]||s.recommend>l[2])?' · target focal outside range':''):'';
@@ -285,13 +372,69 @@ $('aircraft').addEventListener('change',()=>{if($('aircraft').value!=='custom')$
 const weatherSnapshot = typeof Atmosphere==='undefined' ? () => ({}) : Atmosphere.init();
 const storageKey='skytrace.optics.field.v02';let records=[],storageOK=true;try{const old=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(old))records=old;}catch(e){storageOK=false;}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(records));storageOK=true;}catch(e){storageOK=false;}}
-function render(){const body=$('obsrows');body.replaceChildren();for(const r of records){const tr=body.insertRow();[r.date,r.camera,r.focal_mm+' mm',r.distance_m+' m',r.heat_screen||'—',r.haze,r.sharpness,r.notes].forEach((x,i)=>{const cell=tr.insertCell();cell.textContent=x??'';if(i===7)cell.className='notes';});}if(!records.length){const cell=body.insertRow().insertCell();cell.colSpan=8;cell.textContent='No observations yet.';}$('exportobs').disabled=$('clearobs').disabled=!records.length;}
+function render(){
+  const body=$('obsrows');
+  body.replaceChildren();
+  for (const r of records) {
+    const tr=body.insertRow();
+    const range=r.observed_distance_m||r.distance_m;
+    const focal=r.photo_focal_mm||r.focal_mm;
+    const values=[[r.date,r.local_time].filter(Boolean).join(' '),r.sequence_id,r.frame_id,
+      r.photo_camera||r.camera,focal?focal+' mm':null,range?range+' m':null,
+      r.heat_screen,r.haze,r.sharpness,
+      r.photo_slot?r.photo_slot+' · '+Number(r.laplacian_variance).toFixed(2):null,r.notes];
+    values.forEach((v,i)=>{
+      const cell=tr.insertCell();
+      cell.textContent=v||'—';
+      if(i===values.length-1)cell.className='notes';
+    });
+  }
+  if(!records.length){
+    const cell=body.insertRow().insertCell();
+    cell.colSpan=11;cell.textContent='No observations yet.';
+  }
+  $('exportobs').disabled=$('clearobs').disabled=!records.length;
+}
+function logMode(){
+  const model=$('obs-kind').value==='model';
+  $('saveobs').disabled=model && !snapshot;
+  $('obs-kind-note').textContent=model?
+    'Includes current optical inputs. Review the camera, subject and distance before saving.':
+    'The aircraft model is excluded. Enter observed geometry below. Any selected weather estimate keeps its own inputs.';
+}
+$('obs-kind').addEventListener('change',logMode);
 const now=new Date();$('obsdate').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-$('saveobs').addEventListener('click',()=>{if(!snapshot)return;if(!$('obsdate').value||!['obsdate','temp','wind'].every(id=>$(id).validity.valid)){$('obsstatus').textContent='Check the date and environmental inputs.';return;}const r={date:$('obsdate').value,...snapshot,...weatherSnapshot(),temp_c:$('temp').value===''?'':num('temp'),wind_kmh:$('wind').value===''?'':num('wind'),surface:$('surface').value,haze:$('haze').value,sharpness:$('sharp').value,notes:$('obsnotes').value};records.push(r);persist();render();$('obsstatus').textContent=storageOK?'Observation saved on this device.':'Observation held in memory only. Export CSV before leaving.';});
+$('saveobs').addEventListener('click',()=>{
+  const model=$('obs-kind').value==='model';
+  if(model && !snapshot) return;
+  const fields=['obsdate','obs-time','temp','wind','obs-ground','obs-rh','obs-height','obs-target-height','obs-range'];
+  if(!$('obsdate').value || !fields.every(id=>$(id).validity.valid)){
+    $('obsstatus').textContent='Check the date, time and measurement ranges.';return;
+  }
+  const read=id=>$(id).value===''?'':num(id);
+  const weather=weatherSnapshot();
+  const r={
+    date:$('obsdate').value,local_time:$('obs-time').value,record_type:$('obs-kind').value,
+    sequence_id:$('seq-id').value.trim(),frame_id:$('frame-id').value.trim(),site_target:$('site-id').value.trim(),
+    ...(model?snapshot:{}),...weather,screen_distance_m:weather.heat_screen?read('range-m'):'',...(window.photoSnapshot?.()||{}),
+    observed_distance_m:read('obs-range'),distance_source:$('range-source').value,
+    observed_camera_height_m:read('obs-height'),observed_target_height_m:read('obs-target-height'),
+    weather_source:$('obs-source').value,observed_surface_c:read('obs-ground'),relative_humidity_pct:read('obs-rh'),
+    temp_c:read('temp'),wind_kmh:read('wind'),surface:$('surface').value,
+    haze:$('haze').value,sharpness:$('sharp').value,notes:$('obsnotes').value
+  };
+  if(r.sequence_id && r.frame_id && records.some(old=>old.date===r.date && old.sequence_id===r.sequence_id && old.frame_id===r.frame_id)){
+    $('obsstatus').textContent='This date, sequence and frame ID already exist. Use a different frame ID.';return;
+  }
+  records.push(r);persist();render();
+  $('ph-attach').checked=false;
+  $('frame-id').value='';$('sharp').selectedIndex=0;
+  $('obsstatus').textContent=storageOK?'Observation saved on this device.':'Observation held in memory only. Export CSV before leaving.';
+});
 function csvCell(v){let s=String(v??'');if(typeof v==='string'&&/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 $('exportobs').addEventListener('click',()=>{if(!records.length)return;const keys=typeof Atmosphere==='undefined'?[...new Set(records.flatMap(r=>Object.keys(r)))]:Atmosphere.csvKeys(records);const csv=[keys.map(csvCell).join(','),...records.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='skytrace-field-observations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 $('clearobs').addEventListener('click',()=>{if(!confirm('Delete all local observations? Export a backup first.'))return;records=[];persist();render();$('obsstatus').textContent='Records cleared from this session.';});
-lensOptions();update();render();if(!storageOK)$('obsstatus').textContent='Local storage unavailable. Export observations before leaving.';
+lensOptions();update();logMode();render();if(!storageOK)$('obsstatus').textContent='Local storage unavailable. Export observations before leaving.';
 }
 </script>
 </body>

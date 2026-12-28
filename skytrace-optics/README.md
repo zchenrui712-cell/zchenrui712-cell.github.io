@@ -12,6 +12,18 @@ With the default A350-900, 400 mm lens and 1,500 m distance, the fuselage spans 
 
 Field Lab saves the model inputs and observations in browser storage. Export a CSV before clearing site data. No images are uploaded. The v0.2 storage key is unchanged and old records export with blank cells for new fields.
 
+## Photo Lab and field sequences · v0.4
+
+[Open Photo Lab](https://zchenrui712-cell.github.io/skytrace-optics/#photos) · [分阶段实拍与验证清单](FIELD-GUIDE.zh.md)
+
+Compare one or two local JPEG, PNG or WebP exports up to 64 MiB each. EXIF is optional. The reader scans the first 16 MiB for camera, lens, exposure and original camera time. Check the clock and time zone before copying it. File names, GPS tags and images are excluded from the photo record. Check any free text and forecast place names before sharing a CSV.
+
+The A320 example uses [Pedro Aragão’s photograph](https://commons.wikimedia.org/wiki/File:Airbus_A320-214,_Airbus_Industrie_JP7617615.jpg) and a simulated 5 × 5 box blur under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Example measurements cannot be logged.
+
+Select the same detail in each frame. Arrow keys move the crop, Shift takes larger steps. Unlink positions to follow a moving subject. Images are limited to 2048 px on the long edge for analysis. The reported value is the population variance of the four-neighbour Laplacian of display luma in the selected patch. Noise, processing, alignment and scene texture affect it. The percentage compares this metric only. It cannot identify the cause of softness or measure atmospheric turbulence.
+
+Use **Send to Field Lab** for one frame at a time. Choose **Fixed target** to exclude the aircraft model, fill in a sequence ID and a unique frame ID, then save. The next photo needs a fresh attachment. Record visible shimmer before reviewing the scores. Keep all frames and use the same camera, settings, browser and export process for a series. Save the CSV alongside the originals.
+
 ## Atmosphere · v0.3
 
 [Compare conditions](https://zchenrui712-cell.github.io/skytrace-optics/#atmosphere) using a synthetic day, a forecast or manual readings. The example works offline and cannot be attached to observations. For a field test, select Forecast, choose a place, compare hours and use the link to Field Lab. Log actual observations separately from the forecast. Changing an atmosphere input clears the attachment selection.
@@ -21,7 +33,7 @@ Field Lab saves the model inputs and observations in browser storage. Export a C
 * The warm-surface screen uses the portion of the path below 10 m. A gap of 3 °C over at least 100 m triggers Watch, 8 °C over 500 m triggers Elevated. Colder surfaces at least 3 °C below air are flagged separately. Wind, hourly air change and surface type are context. All thresholds are provisional and have no calibrated relationship to sharpness.
 * The daylight shortcut compares only the heat screen. To test it, collect paired bursts on the same sightline, compare visible shimmer with the saved label and repeat across surfaces. No atmospheric correction is applied to pixel span or motion blur.
 
-Run `node --test skytrace-optics/test.cjs` from the repository root to check geometry, risk bands, missing data, forecast timing and CSV columns.
+Run `node --test skytrace-optics/*.cjs` from the repository root to check geometry, risk bands, missing data, forecast timing, EXIF parsing, image metrics and CSV columns.
 
 ## Publishing updates
 
