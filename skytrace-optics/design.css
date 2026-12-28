@@ -94,6 +94,7 @@ label{font-size:13px}
 @media(max-width:980px){
   #quick label:has(select),#engine .fields label:has(select),#field .fields label:has(select){grid-column:1/-1}
   #advisor .grid,#engine .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  #quick label:has(#ad-aperture){grid-column:1/-1}
 }
 @media(max-width:760px){
   #advisor .grid,#engine .grid{grid-template-columns:minmax(0,1fr)}
