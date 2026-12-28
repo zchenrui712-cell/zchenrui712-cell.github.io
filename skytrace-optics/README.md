@@ -12,6 +12,14 @@ With the default A350-900, 400 mm lens and 1,500 m distance, the fuselage spans 
 
 Field Lab saves the model inputs and observations in browser storage. Export a CSV before clearing site data. No images are uploaded. The v0.2 storage key is unchanged and old records export with blank cells for new fields.
 
+## Equipment comparison · v0.5
+
+[Compare setups](https://zchenrui712-cell.github.io/skytrace-optics/#equipment) for the same subject, shutter, tracking and distance. Search the 12 lens profiles by name or code. **Use lens** selects its longest focal length and widest aperture at that end, with no converter. Adjust the bare lens inputs in the engine. **Compare on** switches cameras. Source links in the interface point to the manufacturer specifications for each camera and lens. The generic APS-C preset is illustrative.
+
+The α1 II and α7R V crop options approximate an unscaled centre region from the largest 3:2 output dimensions. At fixed pixel pitch the subject keeps its projected span while occupying more of the frame. The predicted span includes any part outside the frame. The Sony converter options scale both focal length and f-number. Intermediate maximum apertures on variable zooms are flagged when uncertain. The model does not check minimum apertures, AF limits or lens MTF.
+
+Field Lab model records include the bare inputs, converter, crop, lens ID and warnings. Existing focal and aperture columns hold combined values. Applying Photo Lab settings uses the reported EXIF values directly and clears the converter and lens preset. Check the sensor mode separately.
+
 ## Photo Lab and field sequences · v0.4
 
 [Open Photo Lab](https://zchenrui712-cell.github.io/skytrace-optics/#photos) · [分阶段实拍与验证清单](FIELD-GUIDE.zh.md)
@@ -33,7 +41,7 @@ Use **Send to Field Lab** for one frame at a time. Choose **Fixed target** to ex
 * The warm-surface screen uses the portion of the path below 10 m. A gap of 3 °C over at least 100 m triggers Watch, 8 °C over 500 m triggers Elevated. Colder surfaces at least 3 °C below air are flagged separately. Wind, hourly air change and surface type are context. All thresholds are provisional and have no calibrated relationship to sharpness.
 * The daylight shortcut compares only the heat screen. To test it, collect paired bursts on the same sightline, compare visible shimmer with the saved label and repeat across surfaces. No atmospheric correction is applied to pixel span or motion blur.
 
-Run `node --test skytrace-optics/*.cjs` from the repository root to check geometry, risk bands, missing data, forecast timing, EXIF parsing, image metrics and CSV columns.
+Run `node --test skytrace-optics/*.cjs` from the repository root to check geometry, risk bands, missing data, forecast timing, equipment changes, EXIF parsing, image metrics and CSV columns.
 
 ## Publishing updates
 

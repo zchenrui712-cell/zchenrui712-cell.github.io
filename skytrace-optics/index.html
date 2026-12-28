@@ -20,6 +20,7 @@ select{max-width:100%}label{min-width:0}
 </style>
 <link rel="stylesheet" href="atmosphere.css?v=0.3">
 <link rel="stylesheet" href="photo.css?v=0.4">
+<link rel="stylesheet" href="gear.css?v=0.5">
 </head>
 <body>
 <header><nav aria-label="Main navigation"><a class="brand" href="#overview">SKYTRACE <b>OPTICS</b></a><a href="#photos">Photo Lab</a><a href="#atmosphere">Atmosphere</a><a href="#engine">Optical engine</a><a href="#equipment">Equipment</a><a href="#field">Field lab</a><a href="#research">Research</a><a href="../">Portfolio ↗</a></nav>
@@ -27,12 +28,12 @@ select{max-width:100%}label{min-width:0}
 <main>
 <section class="hero" id="overview">
 <div>
-<div class="eyebrow">Engineering prototype / <span id="release">v0.4</span>
+<div class="eyebrow">Engineering prototype / <span id="release">v0.5</span>
 </div>
 <h1>Predict the shot.<br>Before you take it.</h1>
-<p id="profile-summary">Compare detail in two photos, read EXIF settings locally and log measurements alongside heat haze estimates, framing and motion blur.</p>
+<p id="profile-summary">Compare cameras, lenses, crops and teleconverters for the same shot. Plan framing and motion blur, then check real photos in Photo Lab.</p>
 <p>SkyTrace Optics is my independent follow-up to <a href="../skytrace-live/">SkyTrace Live</a>, our team’s aircraft identification project at SYNCS HACK 2026. <a href="../skytrace.html">Project story ↗</a></p>
-<div class="actions"><a class="btn" href="#photos">Open Photo Lab ↓</a><a href="#atmosphere">Heat haze planner ↓</a><a href="#engine">Optical engine ↓</a>
+<div class="actions"><a class="btn" href="#equipment">Compare setups ↓</a><a href="#photos">Photo Lab ↓</a><a href="#atmosphere">Heat haze planner ↓</a><a href="#engine">Optical engine ↓</a>
 </div>
 </div>
 <figure>
@@ -185,11 +186,11 @@ select{max-width:100%}label{min-width:0}
 <div class="panel">
 <h3>Scene &amp; equipment</h3><p id="ph-applied" class="note" role="status"></p>
 <div class="fields">
-<label class="full">Camera<select id="camera">
-<option value="sony">Sony α1 II · full frame</option>
-<option value="hassy">Hasselblad X2D 100C</option>
-<option value="apsc">Generic APS-C · 6000 px</option></select></label>
+<label class="full">Camera<select id="camera"></select></label>
 <label class="full">Lens<select id="lens"></select></label>
+<label>Sensor area<select id="crop-mode"><option value="full">Full sensor</option><option value="crop">APS-C crop</option></select></label>
+<label>Teleconverter<select id="tc"><option value="1">None</option><option value="1.4">Sony 1.4×</option><option value="2">Sony 2×</option></select></label>
+<div class="full"><p class="note" id="gear-info" aria-live="polite"></p><a class="small-link" href="#equipment">Compare setups ↓</a></div>
 <label class="full">Aircraft<select id="aircraft">
 <option value="66.8">Airbus A350-900 · 66.8 m</option>
 <option value="72.7">Airbus A380-800 · 72.7 m</option>
@@ -198,13 +199,13 @@ select{max-width:100%}label{min-width:0}
 <option value="custom">Custom subject</option></select></label>
 <label>Subject length (m)<input id="length" type="number" min="0.1" max="1000" step="0.1" value="66.8"></label>
 <label>Slant distance (m)<input id="distance" type="number" min="1" max="1000000" step="1" value="1500"></label>
-<label>Focal length (mm)<input id="focal" type="number" min="1" max="3000" step="any" value="400"></label>
+<label>Bare focal length (mm)<input id="focal" type="number" min="1" max="3000" step="any" value="400"></label>
 <label>Side-view angle (°)<input id="angle" type="number" min="0" max="90" step="1" value="90"></label>
 <label>Transverse speed (km/h)<input id="speed" type="number" min="0" max="5000" step="1" value="250"></label>
 <label>Shutter (1/N s)<input id="shutter" type="number" min="1" max="100000" step="any" value="2000"></label>
 <label>Target frame fill (%)<input id="fill" type="number" min="1" max="100" step="1" value="80"></label>
 <label>Tracking compensation (%)<input id="tracking" type="number" min="0" max="100" step="1" value="0"></label>
-<label>Aperture (f-number)<input id="aperture" type="number" min="0.7" max="64" step="any" value="5.6"></label>
+<label>Bare aperture (f-number)<input id="aperture" type="number" min="0.7" max="64" step="any" value="5.6"></label>
 <label>Blur tolerance (px)<input id="tolerance" type="number" min="0.1" max="100" step="0.1" value="2"></label>
 </div>
 <p class="note">Angle: 90° = broadside, 0° = end-on. Speed means the component across the line of sight, not total airspeed. Tracking compensation is an assumed fraction of transverse motion removed by panning, not a measured autofocus or stabilisation rating.</p>
@@ -216,7 +217,7 @@ select{max-width:100%}label{min-width:0}
 </div>
 <div class="metric"><span>Projected subject span</span><strong id="pixels">—</strong>
 </div>
-<div class="metric"><span>Suggested focal length</span><strong id="recommend">—</strong>
+<div class="metric"><span>Target focal length (combined)</span><strong id="recommend">—</strong>
 </div>
 <div class="metric"><span>Residual motion blur</span><strong id="blur">—</strong>
 </div>
@@ -235,24 +236,27 @@ select{max-width:100%}label{min-width:0}
 </div>
 </section>
 <section id="equipment">
-<div class="eyebrow">03 / Prototype dataset
-</div>
-<h2>Equipment</h2>
-<div class="cards">
+<div class="eyebrow">03 / Equipment</div>
+<div class="gear-top"><h2>Compare setups</h2><a href="#engine">Edit the scene ↑</a></div>
 <div class="panel">
-<h3>Sony α1 II</h3>
-<p>35.9 × 24.0 mm · 8640 × 5760 px<br>Lens presets: 100–400, 200–600, 70–200 mm</p>
+<div class="gear-top"><h3 id="gear-title"></h3><label>Compare on<select id="gear-camera"></select></label></div>
+<div id="gear-specs" class="gear-specs"></div>
+<div id="gear-board" class="gear-board" role="group" aria-label="Choose an optical setup"></div>
+<p class="note" id="gear-message" role="status"></p>
+<p class="note">Choose a row to update the optical engine. Each bar shows how much of the image width the subject spans. Amber means the subject extends beyond the frame. Shutter speed, distance and tracking stay fixed.</p>
+<details><summary>How crop and teleconverters affect the image</summary>
+<p>APS-C here models a centre crop at the same pixel pitch. Its active width is estimated from the ratio of output pixels to full-frame pixels. A crop can fill the frame without adding pixels to the subject. Use the largest still size in each mode. <a href="https://helpguide.sony.net/ilc/2440/v1/en/contents/201h_jpeg_heif_size.html">Sony α1 II image sizes ↗</a></p>
+<p>A teleconverter scales focal length and f-number together. The 1.4× and 2× options cost approximately one and two stops respectively. The table shows nominal values before camera rounding. It does not model lens sharpness, transmission or autofocus performance.</p>
+</details>
 </div>
-<div class="panel">
-<h3>Hasselblad X2D 100C</h3>
-<p>43.8 × 32.9 mm · 11656 × 8742 px<br>Lens presets: 45, 20–35, 35–100, 75 mm</p>
+<div class="gear-filters">
+<label>Search lenses<input id="gear-search" type="search" placeholder="Model, focal length or lens code"></label>
+<label>System<select id="gear-system"><option value="">All systems</option><option value="E">Sony E</option><option value="X">Hasselblad X</option></select></label>
+<label>Lens type<select id="gear-type"><option value="">All lenses</option><option value="zoom">Zoom</option><option value="prime">Prime</option></select></label>
 </div>
-<div class="panel">
-<h3>Generic APS-C</h3>
-<p>23.5 × 15.6 mm · 6000 × 4000 px<br>Illustrative profile</p>
-</div>
-</div>
-<p class="note">Sony α1 II sensor and image dimensions checked against <a href="https://www.sony.com.au/electronics/support/e-mount-body-ilce-1-series/ilce-1m2/specifications">Sony specifications</a>. Lens ranges and other profiles are nominal; the lens selection does not validate aperture compatibility, teleconverters or optical MTF.</p>
+<div class="gear-top"><h3>Lens library</h3><p id="gear-count" role="status" class="note"></p></div>
+<div class="gear-cards" id="gear-cards"></div>
+<p class="note">Use lens starts at the longest focal length and maximum aperture without a converter. Switching systems selects the first matching camera. Each profile links to the manufacturer. The library lists supported presets, independent of personal ownership.</p>
 </section>
 <section id="field">
 <div class="eyebrow">04 / Field observations
@@ -345,11 +349,11 @@ select{max-width:100%}label{min-width:0}
 <footer>SkyTrace Optics · Independent prototype by Chenrui Zhang · <a href="https://github.com/zchenrui712-cell/zchenrui712-cell.github.io/tree/main/skytrace-optics">Source on GitHub</a><br>Not a flight navigation or aviation safety tool. Forecasts are requested on demand. No live aircraft data or photo uploads. Field records are stored locally when browser storage is available.
 </footer>
 </main>
-<script defer src="photo.js?v=0.4"></script>
+<script src="gear.js?v=0.5"></script>
+<script defer src="photo.js?v=0.5"></script>
 <script src="atmosphere.js?v=0.3"></script>
 <script>'use strict';
-const cameras={sony:{w:35.9,h:24,p:8640,ph:5760},hassy:{w:43.8,h:32.9,p:11656,ph:8742},apsc:{w:23.5,h:15.6,p:6000,ph:4000}};
-const lenses={sony:[['FE 100–400 mm GM',100,400],['FE 200–600 mm G',200,600],['FE 70–200 mm GM II',70,200]],hassy:[['XCD 45P',45,45],['XCD 20–35E',20,35],['XCD 35–100E',35,100],['XCD 75P',75,75]],apsc:[]};
+const cameras=(typeof Gear==='undefined'?require('./gear.js'):Gear).bodies;
 function calculate({w,p,L,d,f,angle,v,N,r,tol,tracking,aperture}){
   const proj=L*Math.sin(angle*Math.PI/180),fill=f*proj/(d*w),rate=f*(v/3.6)*p/(d*w)*(1-tracking/100),airyUm=2.44*.55*aperture;
   return {fill,px:fill*p,recommend:proj>1e-8?r*w*d/proj:null,blur:rate/N,min:Math.ceil(rate/tol),fov:2*Math.atan(w/(2*f))*180/Math.PI,airyUm,airyPx:airyUm/(w*1000/p)};
@@ -359,16 +363,146 @@ if(typeof document!=='undefined'){
 const $=id=>document.getElementById(id),num=id=>Number($(id).value),fmt=n=>Math.round(n).toLocaleString('en-US'),label=id=>$(id).selectedOptions[0].textContent;
 const inputs=['length','distance','focal','angle','speed','shutter','fill','tolerance','tracking','aperture'];
 const outputs=['occupancy','pixels','recommend','blur','minshutter','fov','diffraction','airyUm','lensfit','lensnote'];let snapshot=null;
-function lensOptions(reset=false){const ls=$('lens');ls.replaceChildren();lenses[$('camera').value].forEach((l,i)=>ls.add(new Option(l[0],String(i))));ls.add(new Option('Custom / no range check','custom'));if(reset && ls.value!=='custom')$('focal').value=lenses[$('camera').value][0][2];}
-function update(){const c=cameras[$('camera').value],valid=inputs.every(id=>$(id).value!==''&&$(id).validity.valid);snapshot=null;if(!valid){outputs.forEach(id=>$(id).textContent='—');$('plane').setAttribute('visibility','hidden');$('status').className='status warn';$('status').textContent='Enter valid values in all fields.';$('saveobs').disabled=$('obs-kind').value==='model';return;}
-const a={...c,L:num('length'),d:num('distance'),f:num('focal'),angle:num('angle'),v:num('speed'),N:num('shutter'),r:num('fill')/100,tol:num('tolerance'),tracking:num('tracking'),aperture:num('aperture')},s=calculate(a),l=lenses[$('camera').value][Number($('lens').value)];
-$('occupancy').textContent=(s.fill*100).toFixed(1)+'%';$('pixels').textContent=fmt(s.px)+' px';$('recommend').textContent=s.recommend===null?'—':fmt(s.recommend)+' mm';$('blur').textContent=s.blur.toFixed(2)+' px';$('minshutter').textContent=s.min===0?'No limit':'1/'+fmt(Math.max(1,s.min))+' s';$('fov').textContent=s.fov.toFixed(2)+'°';$('diffraction').textContent=s.airyPx.toFixed(2)+' px';$('airyUm').textContent=s.airyUm.toFixed(2)+' µm';
-const out=l&&(a.f<l[1]||a.f>l[2]);$('lensfit').textContent=l?(out?'Out of range':'In range'):'Custom';$('lensnote').textContent=l?(l[1]===l[2]?l[1]+' mm':l[1]+'–'+l[2]+' mm')+(s.recommend!==null&&(s.recommend<l[1]||s.recommend>l[2])?' · target focal outside range':''):'';
-$('overlay').textContent=a.f+' mm · '+a.d+' m';const frameH=600*c.ph/c.p;for(const rect of $('preview').querySelectorAll('rect')){rect.setAttribute('y',(400-frameH)/2);rect.setAttribute('height',frameH);}$('thirds').setAttribute('d',`M200 -25V425M400 -25V425M0 ${200-frameH/6}H600M0 ${200+frameH/6}H600`);$('preview').setAttribute('viewBox',`0 ${(400-frameH)/2} 600 ${frameH}`);$('plane').setAttribute('visibility',a.angle===0?'hidden':'visible');$('plane').setAttribute('transform',`translate(300 200) scale(${s.fill*3} ${Math.min(8,a.f*a.L/(a.d*c.w)*3)})`);
-const warnings=[];if(a.angle===0)warnings.push('End-on subject dimensions are not modeled.');if(s.fill>1)warnings.push('Subject exceeds frame width.');if(s.blur>a.tol)warnings.push('Residual motion blur exceeds tolerance.');if(out)warnings.push('Focal length is outside selected lens range.');if(a.d<10*a.L)warnings.push('Near-field geometry may be inaccurate.');if(a.tracking===100&&a.v>0)warnings.push('Perfect tracking is an idealisation.');$('status').className='status'+(warnings.length?' warn':'');$('status').textContent=warnings.join(' ')||'Geometry and modeled motion are within selected limits.';
-snapshot={camera:label('camera'),lens:label('lens'),subject:label('aircraft'),length_m:a.L,distance_m:a.d,focal_mm:a.f,angle_deg:a.angle,speed_kmh:a.v,shutter_denominator:a.N,tracking_pct:a.tracking,aperture:a.aperture,sensor_width_mm:a.w,horizontal_pixels:a.p,target_fill_pct:a.r*100,blur_tolerance_px:a.tol,predicted_fill_pct:+(s.fill*100).toFixed(3),predicted_span_px:+s.px.toFixed(3),predicted_blur_px:+s.blur.toFixed(3),airy_diameter_px:+s.airyPx.toFixed(3)};$('saveobs').disabled=false;
+const currentLens=()=>Gear.lenses.find(l=>l.id===$('lens').value);
+const isCrop=()=>$('crop-mode').value==='crop';
+function element(tag,text,cls) {
+  const node=document.createElement(tag);
+  if(text!==null)node.textContent=text;
+  if(cls)node.className=cls;
+  return node;
 }
-$('aircraft').addEventListener('change',()=>{if($('aircraft').value!=='custom')$('length').value=$('aircraft').value;update();});$('length').addEventListener('input',()=>{$('aircraft').value='custom';});$('camera').addEventListener('change',()=>{lensOptions(true);update();});$('lens').addEventListener('change',()=>{const l=lenses[$('camera').value][Number($('lens').value)];if(l)$('focal').value=l[2];update();});for(const id of inputs)$(id).addEventListener('input',update);
+function source(text,url) {
+  const a=element('a',text+' ↗'); a.href=url;
+  a.target='_blank';a.rel='noopener noreferrer';
+  return a;
+}
+function lensOptions(preferred) {
+  const b=cameras[$('camera').value],ls=$('lens');
+  ls.replaceChildren();
+  for(const l of Gear.lenses.filter(l=>l.mount===b.mount)) ls.add(new Option(l.name,l.id));
+  ls.add(new Option('Custom / manual settings','custom'));
+  if([...ls.options].some(o=>o.value===preferred))ls.value=preferred;
+  $('crop-mode').disabled=!b.crop;
+  if(!b.crop)$('crop-mode').value='full';
+}
+function configureLens(reset) {
+  const l=currentLens();
+  $('tc').disabled=!l||l.tc.length===1;
+  if(reset||$('tc').disabled)$('tc').value='1';
+  if(reset&&l) {
+    $('focal').value=l.max;
+    $('aperture').value=l.long;
+  }
+  catalogue();
+}
+function catalogue() {
+  const grid=$('gear-cards'),q=$('gear-search').value.trim().toLowerCase().replace(/[–—]/g,'-');
+  const system=$('gear-system').value,kind=$('gear-type').value;
+  grid.replaceChildren();
+  const visible=Gear.lenses.filter(l=>
+    (!system||system===l.mount)&&(!kind||kind===(l.min===l.max?'prime':'zoom'))&&
+    (l.name+' '+l.id+' '+l.min+'-'+l.max+' '+(l.mount==='E'?'Sony':'Hasselblad')).toLowerCase().replace(/[–—]/g,'-').includes(q));
+  $('gear-count').textContent=visible.length?visible.length+' of '+Gear.lenses.length+' lenses':'No matches. Clear the search or filters.';
+  for(const l of visible) {
+    const card=element('article',null,'panel'+(l===currentLens()?' current':''));
+    const id=l.mount==='E'?'Sony E · '+l.id:'Hasselblad X · XCD';
+    const details=Gear.range(l.min,l.max)+' mm · f/'+Gear.range(l.wide,l.long);
+    const row=element('div',null,'gear-top'),use=element('button','Use lens');
+    use.type='button';use.setAttribute('aria-label','Use lens '+l.name);
+    use.onclick=()=>{
+      if(cameras[$('camera').value].mount!==l.mount)$('camera').value=l.mount==='E'?'sony':'hassy';
+      lensOptions(l.id);configureLens(true);update();
+      $('equipment').scrollIntoView({block:'start'});
+      $('gear-board').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+    };
+    row.append(use,source('Specs',l.url));
+    card.append(element('span',id,'tag'),element('h3',l.name),element('p',details),row);
+    grid.append(card);
+  }
+}
+function showSetups(scene,lens,kit) {
+  const id=$('camera').value,b=cameras[id],c=Gear.sensor(id,isCrop());
+  const span=Gear.range,fmtF=n=>Number(n.toFixed(2));
+  const options=$('gear-board'),meta=$('gear-specs');
+  $('gear-camera').value=id;
+  $('gear-title').textContent=b.name+'  /  '+(lens?.name||'Manual lens');
+  const geometry=(isCrop()?'≈ ':'')+fmtF(c.w)+' × '+fmtF(c.h)+' mm · '+c.p+' × '+c.ph+' px';
+  meta.replaceChildren(element('span',geometry));
+  if(b.url)meta.append(source('Camera specs',b.url));
+  if(lens)meta.append(source('Lens specs',lens.url));
+  options.replaceChildren();
+  if(!scene) {
+    $('gear-info').textContent=$('gear-message').textContent='Complete the scene inputs to compare setups.';
+    return;
+  }
+  const warning=kit.out?'Focal length outside this lens range.':kit.tooWide?
+    'Aperture too wide. Set the bare lens to f/'+kit.limit+' or a higher number.':kit.uncertain?
+    'Check the maximum aperture on the lens at this zoom position.':'';
+  $('gear-message').textContent=warning;
+  $('gear-info').textContent='Combined · '+kit.f+' mm · f/'+fmtF(kit.aperture)+
+    (kit.tc>1?' · ~'+Gear.stops(kit.tc)+' stop'+(kit.tc===2?'s':'')+' lost':'')+
+    (lens?' · bare lens f/'+span(lens.wide,lens.long)+' maximum':'');
+  for(const {crop,tc,kit:k,stats:s} of Gear.compare(id,lens,scene,calculate)) {
+    const row=element('button',null,'gear-choice');
+    row.type='button';
+    row.setAttribute('aria-pressed',String(tc===kit.tc&&crop===isCrop()));
+    const mode=element('span',crop?'APS-C crop':b.mount==='E'?'Full frame':'Full sensor');
+    mode.append(element('small',tc===1?'No converter':tc+'× converter'));
+    const optical=element('span',k.f+' mm');
+    optical.append(element('small','f/'+fmtF(k.aperture)));
+    const bar=element('span',null,'gear-bar'+(s.fill>1?' over':''));
+    const track=element('i',null),value=element('b',null);
+    value.style.width=Math.min(100,s.fill*100)+'%';
+    track.append(value);bar.append(track,element('span',(s.fill*100).toFixed(1)+'%'));
+    const pixels=element('span',fmt(s.px)+' px'),blur=element('span',s.blur.toFixed(2)+' px');
+    pixels.append(element('small','Span'));blur.append(element('small','Motion blur'));
+    row.append(mode,optical,bar,pixels,blur);
+    row.onclick=()=>{
+      $('crop-mode').value=crop?'crop':'full';$('tc').value=String(tc);update();
+      options.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    };
+    options.append(row);
+  }
+}
+for(const id of ['gear-search','gear-system','gear-type']) $(id).addEventListener('input',catalogue);
+for(const id of ['tc','crop-mode'])$(id).addEventListener('change',update);
+for(const [id,b] of Object.entries(cameras)) $('gear-camera').add(new Option(b.name,id));
+$('gear-camera').addEventListener('change',()=>{
+  $('camera').value=$('gear-camera').value;
+  $('camera').dispatchEvent(new Event('change'));
+});
+$('camera').addEventListener('change',()=>{
+  const previous=$('lens').value;
+  lensOptions(previous);
+  configureLens(previous!==$('lens').value);
+  update();
+});
+$('lens').addEventListener('change',()=>{configureLens(true);update();});
+// File values may already include a converter. Avoid scaling a second time.
+window.prepareExifSettings=()=>{
+  const tc=num('tc');
+  if(tc>1)for(const field of ['focal','aperture']) {
+    if($(field).value!=='')$(field).value=Gear.round(num(field)*tc);
+  }
+  $('lens').value='custom';configureLens(true);
+};
+function update(){const c=Gear.sensor($('camera').value,isCrop()),valid=inputs.every(id=>$(id).value!==''&&$(id).validity.valid);snapshot=null;if(!valid){showSetups(null,currentLens());outputs.forEach(id=>$(id).textContent='—');$('plane').setAttribute('visibility','hidden');$('status').className='status warn';$('status').textContent='Enter valid values in all fields.';$('saveobs').disabled=$('obs-kind').value==='model';return;}
+const scene={L:num('length'),d:num('distance'),f:num('focal'),angle:num('angle'),v:num('speed'),N:num('shutter'),r:num('fill')/100,tol:num('tolerance'),tracking:num('tracking'),aperture:num('aperture')};
+const l=currentLens(),kit=Gear.config(l,num('tc'),scene.f,scene.aperture);
+const a={...c,...scene,...kit},s=calculate(a);
+showSetups(scene,l,kit);
+$('occupancy').textContent=(s.fill*100).toFixed(1)+'%';$('pixels').textContent=fmt(s.px)+' px';$('recommend').textContent=s.recommend===null?'—':fmt(s.recommend)+' mm';$('blur').textContent=s.blur.toFixed(2)+' px';$('minshutter').textContent=s.min===0?'No limit':'1/'+fmt(Math.max(1,s.min))+' s';$('fov').textContent=s.fov.toFixed(2)+'°';$('diffraction').textContent=s.airyPx.toFixed(2)+' px';$('airyUm').textContent=s.airyUm.toFixed(2)+' µm';
+const out=kit.out;
+$('lensfit').textContent=l?(out?'Out of range':kit.tooWide?'Check aperture':kit.uncertain?'Check zoom':'In range'):'Custom';
+const low=l&&Gear.round(l.min*kit.tc),high=l&&Gear.round(l.max*kit.tc);
+$('lensnote').textContent=l?Gear.range(low,high)+' mm combined'+(s.recommend!==null&&(s.recommend<low||s.recommend>high)?' · target outside range':''):'';
+$('overlay').textContent=a.f+' mm · '+a.d+' m';const frameH=600*c.ph/c.p;for(const rect of $('preview').querySelectorAll('rect')){rect.setAttribute('y',(400-frameH)/2);rect.setAttribute('height',frameH);}$('thirds').setAttribute('d',`M200 -25V425M400 -25V425M0 ${200-frameH/6}H600M0 ${200+frameH/6}H600`);$('preview').setAttribute('viewBox',`0 ${(400-frameH)/2} 600 ${frameH}`);$('plane').setAttribute('visibility',a.angle===0?'hidden':'visible');$('plane').setAttribute('transform',`translate(300 200) scale(${s.fill*3} ${Math.min(8,a.f*a.L/(a.d*c.w)*3)})`);
+const warnings=[];if(a.angle===0)warnings.push('End-on subject dimensions are not modeled.');if(s.fill>1)warnings.push('Subject exceeds frame width.');if(s.blur>a.tol)warnings.push('Residual motion blur exceeds tolerance.');if($('gear-message').textContent)warnings.push($('gear-message').textContent);if(a.d<10*a.L)warnings.push('Near-field geometry may be inaccurate.');if(a.tracking===100&&a.v>0)warnings.push('Perfect tracking is an idealisation.');$('status').className='status'+(warnings.length?' warn':'');$('status').textContent=warnings.join(' ')||'Geometry and modeled motion are within selected limits.';
+snapshot={gear_version:'0.5',camera_id:$('camera').value,lens_id:l?.id||'custom',
+sensor_mode:$('crop-mode').value,vertical_pixels:c.ph,teleconverter_x:kit.tc,
+bare_focal_mm:scene.f,bare_aperture:scene.aperture,gear_warning:$('gear-message').textContent,camera:label('camera'),lens:label('lens'),subject:label('aircraft'),length_m:a.L,distance_m:a.d,focal_mm:a.f,angle_deg:a.angle,speed_kmh:a.v,shutter_denominator:a.N,tracking_pct:a.tracking,aperture:a.aperture,sensor_width_mm:a.w,horizontal_pixels:a.p,target_fill_pct:a.r*100,blur_tolerance_px:a.tol,predicted_fill_pct:+(s.fill*100).toFixed(3),predicted_span_px:+s.px.toFixed(3),predicted_blur_px:+s.blur.toFixed(3),airy_diameter_px:+s.airyPx.toFixed(3)};$('saveobs').disabled=false;
+}
+$('aircraft').addEventListener('change',()=>{if($('aircraft').value!=='custom')$('length').value=$('aircraft').value;update();});$('length').addEventListener('input',()=>{$('aircraft').value='custom';});for(const id of inputs)$(id).addEventListener('input',update);
 const weatherSnapshot = typeof Atmosphere==='undefined' ? () => ({}) : Atmosphere.init();
 const storageKey='skytrace.optics.field.v02';let records=[],storageOK=true;try{const old=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(old))records=old;}catch(e){storageOK=false;}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(records));storageOK=true;}catch(e){storageOK=false;}}
@@ -434,7 +568,8 @@ $('saveobs').addEventListener('click',()=>{
 function csvCell(v){let s=String(v??'');if(typeof v==='string'&&/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 $('exportobs').addEventListener('click',()=>{if(!records.length)return;const keys=typeof Atmosphere==='undefined'?[...new Set(records.flatMap(r=>Object.keys(r)))]:Atmosphere.csvKeys(records);const csv=[keys.map(csvCell).join(','),...records.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='skytrace-field-observations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 $('clearobs').addEventListener('click',()=>{if(!confirm('Delete all local observations? Export a backup first.'))return;records=[];persist();render();$('obsstatus').textContent='Records cleared from this session.';});
-lensOptions();update();logMode();render();if(!storageOK)$('obsstatus').textContent='Local storage unavailable. Export observations before leaving.';
+for(const [id,b] of Object.entries(cameras))$('camera').add(new Option(b.name,id));
+lensOptions();configureLens(true);update();logMode();render();if(!storageOK)$('obsstatus').textContent='Local storage unavailable. Export observations before leaving.';
 }
 </script>
 </body>

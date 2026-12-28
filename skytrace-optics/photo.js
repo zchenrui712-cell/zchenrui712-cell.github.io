@@ -261,6 +261,7 @@ if (typeof document !== 'undefined') {
 
   function apply(p) {
     const inputs=PhotoLab.settings(p.meta);
+    window.prepareExifSettings?.();
     const keys=[];
     for (const [key,v] of Object.entries(inputs)) {
       byId(key).value=v;
@@ -268,7 +269,7 @@ if (typeof document !== 'undefined') {
       keys.push({shutter:'shutter',focal:'focal length',aperture:'aperture'}[key]);
     }
     p.q('.ph-message').textContent='Copied '+keys.join(', ')+'. Check camera, lens and distance in the optical engine.';
-    byId('ph-applied').textContent='From frame '+p.slot+' · '+keys.join(', ')+'. Camera, lens profile and scene remain manual.';
+    byId('ph-applied').textContent='From frame '+p.slot+' · '+keys.join(', ')+'. Using manual lens values with no converter. Check sensor mode and distance.';
     location.hash='engine';
   }
 
